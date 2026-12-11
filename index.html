@@ -33,7 +33,7 @@
       }
     };
   </script>
-  <style>
+  <style id="appCustomStyles">
     body {
       font-family: "Noto Sans Thai", "Inter", system-ui, sans-serif;
     }
@@ -160,16 +160,22 @@
       </div>
 
       <!-- Import/Export Footer -->
-      <div class="p-2.5 border-t border-stone-200 dark:border-slate-800 flex items-center justify-between gap-2 text-xs bg-stone-50/70 dark:bg-slate-900/70">
-        <button id="exportJsonBtn" type="button" class="flex-1 inline-flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg hover:bg-stone-200/70 dark:hover:bg-slate-800 text-stone-600 dark:text-slate-300 transition">
-          <i data-lucide="download" class="w-3.5 h-3.5"></i>
-          <span>ส่งออก JSON</span>
+      <div class="p-2.5 border-t border-stone-200 dark:border-slate-800 space-y-1.5 text-xs bg-stone-50/70 dark:bg-slate-900/70">
+        <button id="exportHtmlBtn" type="button" class="w-full inline-flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg bg-sanctuary-600/15 dark:bg-amber-500/15 hover:bg-sanctuary-600/25 dark:hover:bg-amber-500/25 text-sanctuary-700 dark:text-amber-300 font-semibold transition" title="ส่งออกเป็นไฟล์ index.html พร้อมเพลงและลิสต์ทั้งหมด เพื่อนำไปอัปโหลดขึ้น GitHub">
+          <i data-lucide="globe" class="w-3.5 h-3.5"></i>
+          <span>ส่งออกเว็บ (index.html)</span>
         </button>
-        <label class="flex-1 inline-flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg hover:bg-stone-200/70 dark:hover:bg-slate-800 text-stone-600 dark:text-slate-300 transition cursor-pointer">
-          <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-          <span>นำเข้า JSON</span>
-          <input id="importJsonInput" type="file" accept=".json" class="hidden" />
-        </label>
+        <div class="flex items-center justify-between gap-2">
+          <button id="exportJsonBtn" type="button" class="flex-1 inline-flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg hover:bg-stone-200/70 dark:hover:bg-slate-800 text-stone-600 dark:text-slate-300 transition">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>ส่งออก JSON</span>
+          </button>
+          <label class="flex-1 inline-flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg hover:bg-stone-200/70 dark:hover:bg-slate-800 text-stone-600 dark:text-slate-300 transition cursor-pointer">
+            <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+            <span>นำเข้า JSON</span>
+            <input id="importJsonInput" type="file" accept=".json" class="hidden" />
+          </label>
+        </div>
       </div>
     </aside>
 
@@ -503,6 +509,7 @@
 
   <script>
     // --- Initial Grounded Thai Church Hymns ---
+    /*__DEFAULT_DATA_START__*/
     const DEFAULT_SONGS = [
       {
         id: 'song-001',
@@ -832,6 +839,18 @@
         ]
       }
     ];
+    const DEFAULT_WEEKS = [
+      {
+        id: 'week-default',
+        name: 'อาทิตย์นี้ (ตัวอย่าง)',
+        items: [
+          { songId: 'song-001', transpose: 0 },
+          { songId: 'song-004', transpose: 0 }
+        ]
+      }
+    ];
+    const DEFAULT_ACTIVE_WEEK_ID = 'week-default';
+    /*__DEFAULT_DATA_END__*/
 
     const CATEGORIES = [
       'ทั้งหมด',
@@ -872,17 +891,8 @@
       transposeSteps: 0,
       fontSizeIndex: 1, // 0: sm, 1: md, 2: lg, 3: xl
       favorites: [],
-      weeklySetlists: [
-        {
-          id: 'week-default',
-          name: 'อาทิตย์นี้ (ตัวอย่าง)',
-          items: [
-            { songId: 'song-001', transpose: 0 },
-            { songId: 'song-004', transpose: 0 }
-          ]
-        }
-      ],
-      activeWeekId: 'week-default',
+      weeklySetlists: JSON.parse(JSON.stringify(DEFAULT_WEEKS)),
+      activeWeekId: DEFAULT_ACTIVE_WEEK_ID,
       activeSetlistIdx: -1,
       darkMode: true,
       stageMode: false,
@@ -933,6 +943,10 @@
           state.activeWeekId = savedWeekId;
         } else {
           state.activeWeekId = state.weeklySetlists[0].id;
+        }
+
+        if (state.songs.length > 0 && !state.songs.some(s => s.id === state.activeSongId)) {
+          state.activeSongId = state.songs[0].id;
         }
 
         const savedDark = localStorage.getItem('church_songbook_dark');
@@ -2848,6 +2862,79 @@
         renderSongList();
         renderSongReader();
         renderSetlist();
+      });
+
+      // Export Standalone index.html (with current songs & setlists baked in)
+      document.getElementById('exportHtmlBtn').addEventListener('click', () => {
+        const clone = document.documentElement.cloneNode(true);
+
+        // Remove runtime-injected Tailwind <style> elements while keeping our #appCustomStyles
+        clone.querySelectorAll('head style').forEach(st => {
+          if (st.id !== 'appCustomStyles') st.remove();
+        });
+
+        // Restore Lucide <svg data-lucide="..."> back to <i data-lucide="...">
+        clone.querySelectorAll('svg[data-lucide]').forEach(svg => {
+          const iconName = svg.getAttribute('data-lucide');
+          const iconEl = document.createElement('i');
+          iconEl.setAttribute('data-lucide', iconName);
+          const cleanedClass = (svg.getAttribute('class') || '')
+            .split(/\s+/)
+            .filter(c => c && c !== 'lucide' && !c.startsWith('lucide-'))
+            .join(' ');
+          if (cleanedClass) iconEl.setAttribute('class', cleanedClass);
+          svg.replaceWith(iconEl);
+        });
+
+        // Clear dynamically rendered containers
+        ['songListContainer', 'songReaderCard', 'setlistItemsContainer', 'weekSelect', 'toolbarWeekSelect', 'chordPopupBody', 'pickSetlistSongList'].forEach(id => {
+          const el = clone.querySelector('#' + id);
+          if (el) el.innerHTML = '';
+        });
+
+        // Ensure modals/overlays start closed
+        ['addSongModal', 'pickSetlistSongModal', 'presentationOverlay', 'chordPopupCard', 'stageFloatingBar'].forEach(id => {
+          const el = clone.querySelector('#' + id);
+          if (el) {
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+          }
+        });
+        const toastEl = clone.querySelector('#toastEl');
+        if (toastEl) {
+          toastEl.classList.add('opacity-0');
+          toastEl.classList.remove('opacity-100');
+        }
+
+        // Replace default songs & setlists block inside main <script>
+        const safeJson = (val) => JSON.stringify(val, null, 2).replace(/<\/script/gi, '<\\/script');
+        const newDataBlock =
+          '/*__DEFAULT_DATA_START__*/\n' +
+          '    const DEFAULT_SONGS = ' + safeJson(state.songs) + ';\n' +
+          '    const DEFAULT_WEEKS = ' + safeJson(state.weeklySetlists) + ';\n' +
+          '    const DEFAULT_ACTIVE_WEEK_ID = ' + safeJson(state.activeWeekId) + ';\n' +
+          '    /*__DEFAULT_DATA_END__*/';
+
+        clone.querySelectorAll('script').forEach(sc => {
+          if (sc.textContent && sc.textContent.includes('/*__DEFAULT_DATA_START__*/')) {
+            sc.textContent = sc.textContent.replace(
+              /\/\*__DEFAULT_DATA_START__\*\/[\s\S]*?\/\*__DEFAULT_DATA_END__\*\//,
+              () => newDataBlock
+            );
+          }
+        });
+
+        const htmlOut = '<!DOCTYPE html>\n' + clone.outerHTML;
+        const blob = new Blob([htmlOut], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'index.html';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('ส่งออกไฟล์ index.html พร้อมเพลงและลิสต์ทั้งหมดแล้ว');
       });
 
       // Export & Import JSON
