@@ -163,11 +163,11 @@
       <div class="p-2.5 border-t border-stone-200 dark:border-slate-800 flex items-center justify-between gap-2 text-xs bg-stone-50/70 dark:bg-slate-900/70">
         <button id="exportJsonBtn" type="button" class="flex-1 inline-flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg hover:bg-stone-200/70 dark:hover:bg-slate-800 text-stone-600 dark:text-slate-300 transition">
           <i data-lucide="download" class="w-3.5 h-3.5"></i>
-          <span>ส่งออก JSON</span>
+          <span>ส่งออก</span>
         </button>
         <label class="flex-1 inline-flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg hover:bg-stone-200/70 dark:hover:bg-slate-800 text-stone-600 dark:text-slate-300 transition cursor-pointer">
           <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-          <span>นำเข้า JSON</span>
+          <span>นำเข้า</span>
           <input id="importJsonInput" type="file" accept=".json" class="hidden" />
         </label>
       </div>
@@ -2579,6 +2579,7 @@
           state.activeSetlistIdx = -1;
           state.transposeSteps = 0;
         }
+        state.songs.sort(compareSongTitles);
         savePersistedState();
         renderSongList();
         renderSongReader();
@@ -2880,25 +2881,83 @@
         reader.onload = (ev) => {
           try {
             const parsed = JSON.parse(ev.target.result);
-            if (Array.isArray(parsed.songs) && parsed.songs.length > 0) {
-              state.songs = parsed.songs;
-              if (Array.isArray(parsed.weeklySetlists) && parsed.weeklySetlists.length > 0) {
-                state.weeklySetlists = parsed.weeklySetlists;
-                state.activeWeekId = parsed.weeklySetlists[0].id;
-              } else if (Array.isArray(parsed.setlist)) {
-                state.weeklySetlists[0].items = parsed.setlist.map(id => ({ songId: id, transpose: 0 }));
+            if (!Array.isArray(parsed.songs)) {
+              showToast('รูปแบบไฟล์ไม่ถูกต้อง');
+              return;
+            }
+
+            const idRemap = {};
+            let addedSongsCount = 0;
+
+            parsed.songs.forEach(s => {
+              if (!s || !s.title) return;
+              const normTitle = s.title.trim().toLowerCase();
+              const existingByTitle = state.songs.find(x => (x.title || '').trim().toLowerCase() === normTitle);
+              if (existingByTitle) {
+                if (s.id) idRemap[s.id] = existingByTitle.id;
+                return;
               }
+              const existingById = s.id ? state.songs.find(x => x.id === s.id) : null;
+              if (existingById || !s.id) {
+                const newId = 'song-' + Date.now() + '-' + Math.floor(Math.random() * 10000);
+                if (s.id) idRemap[s.id] = newId;
+                state.songs.push({ ...s, id: newId });
+              } else {
+                state.songs.push(s);
+              }
+              addedSongsCount++;
+            });
+
+            let addedWeeksCount = 0;
+            if (Array.isArray(parsed.weeklySetlists)) {
+              parsed.weeklySetlists.forEach(w => {
+                if (!w || !Array.isArray(w.items) || w.items.length === 0) return;
+                const mappedItems = w.items
+                  .map(item => {
+                    const targetId = idRemap[item.songId] || item.songId;
+                    return state.songs.some(s => s.id === targetId)
+                      ? { songId: targetId, transpose: Number(item.transpose) || 0 }
+                      : null;
+                  })
+                  .filter(Boolean);
+                if (mappedItems.length === 0) return;
+
+                const wName = (w.name || 'ลิสต์ที่นำเข้า').trim();
+                const sameWeekExists = state.weeklySetlists.some(ex =>
+                  ex.name === wName &&
+                  ex.items.length === mappedItems.length &&
+                  ex.items.every((it, idx) => it.songId === mappedItems[idx].songId && (it.transpose || 0) === (mappedItems[idx].transpose || 0))
+                );
+                if (sameWeekExists) return;
+
+                const finalName = state.weeklySetlists.some(ex => ex.name === wName) ? `${wName} (นำเข้า)` : wName;
+                const newWeekId = 'week-' + Date.now() + '-' + Math.floor(Math.random() * 10000);
+                state.weeklySetlists.push({ id: newWeekId, name: finalName, items: mappedItems });
+                addedWeeksCount++;
+              });
+            }
+
+            state.songs.sort(compareSongTitles);
+
+            if (!state.activeSongId && state.songs.length > 0) {
               state.activeSongId = state.songs[0].id;
-              savePersistedState();
-              renderSongList();
-              renderSongReader();
-              renderSetlist();
-              showToast('นำเข้าข้อมูลหนังสือเพลงสำเร็จ');
+            }
+
+            savePersistedState();
+            renderSongList();
+            renderSongReader();
+            renderSetlist();
+
+            if (addedSongsCount === 0 && addedWeeksCount === 0) {
+              showToast('ไม่มีเพลงใหม่เพิ่มเติม (เพลงทั้งหมดมีอยู่แล้ว)');
             } else {
-              showToast('รูปแบบไฟล์ JSON ไม่ถูกต้อง');
+              const parts = [];
+              if (addedSongsCount > 0) parts.push(`เพลงใหม่ ${addedSongsCount} เพลง`);
+              if (addedWeeksCount > 0) parts.push(`ลิสต์ใหม่ ${addedWeeksCount} ลิสต์`);
+              showToast(`นำเข้าเพิ่ม${parts.join(' และ ')}แล้ว (ไม่ลบเพลงเดิม)`);
             }
           } catch (err) {
-            showToast('ไม่สามารถอ่านไฟล์ JSON ได้');
+            showToast('ไม่สามารถอ่านไฟล์ได้');
           }
         };
         reader.readAsText(file);
