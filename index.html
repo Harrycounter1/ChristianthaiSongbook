@@ -1,0 +1,2912 @@
+<!DOCTYPE html>
+<html lang="th" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>หนังสือเพลงคริสตจักร — Worship Team Songbook</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans Thai"', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            sanctuary: {
+              50: '#fdfbf7',
+              100: '#f7f1e5',
+              200: '#ede0c8',
+              300: '#dec79f',
+              500: '#b8863b',
+              600: '#9a6b28',
+              700: '#7d531d',
+              900: '#3b2610',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: "Noto Sans Thai", "Inter", system-ui, sans-serif;
+    }
+    .chord-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      line-height: 1.5;
+      margin-bottom: 0.45rem;
+    }
+    .chord-segment {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      margin-right: 0.06rem;
+    }
+    .chord-badge {
+      font-family: "Inter", monospace;
+      font-weight: 700;
+      font-size: 0.82em;
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+      min-height: 1.18em;
+      white-space: pre;
+    }
+    .lyric-text {
+      white-space: pre-wrap;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Stage / Music Stand Mode */
+    body.stage-mode #songSidebar,
+    body.stage-mode #sidebarBackdrop,
+    body.stage-mode header {
+      display: none !important;
+    }
+    body.stage-mode #songReaderCard {
+      max-width: 56rem;
+      border-width: 0;
+      box-shadow: none;
+      background: transparent;
+      padding-bottom: 6rem;
+    }
+  </style>
+</head>
+<body class="bg-sanctuary-50 text-stone-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-stone-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button id="mobileMenuBtn" type="button" class="lg:hidden p-2 rounded-lg text-stone-600 dark:text-slate-300 hover:bg-stone-100 dark:hover:bg-slate-800" aria-label="เปิดรายการเพลง">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+        <div class="w-8 h-8 rounded-lg bg-sanctuary-600 dark:bg-amber-500 text-white dark:text-slate-950 flex items-center justify-center shrink-0 shadow-sm">
+          <i data-lucide="book-open" class="w-4 h-4"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-bold tracking-tight truncate">หนังสือเพลงคริสตจักร</h1>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="themeToggleBtn" type="button" class="p-2 rounded-lg text-stone-600 dark:text-slate-300 hover:bg-stone-100 dark:hover:bg-slate-800 transition" title="สลับโหมดสว่าง/มืด" aria-label="สลับโหมดสว่าง/มืด">
+          <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 max-w-7xl w-full mx-auto flex relative">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebarBackdrop" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden"></div>
+
+    <!-- Left Sidebar: Song Catalog -->
+    <aside id="songSidebar" class="fixed lg:static inset-y-0 left-0 z-50 w-80 sm:w-84 lg:w-80 xl:w-96 bg-white dark:bg-slate-900 border-r border-stone-200 dark:border-slate-800 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 lg:h-[calc(100vh-3.5rem)] lg:sticky lg:top-14">
+      <div class="p-3 border-b border-stone-200 dark:border-slate-800 space-y-2.5">
+        <div class="flex items-center justify-between lg:hidden">
+          <span class="font-bold text-sm">สารบัญเพลง</span>
+          <button id="closeSidebarBtn" type="button" class="p-1.5 rounded-lg hover:bg-stone-100 dark:hover:bg-slate-800" aria-label="ปิดรายการเพลง">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Search Input -->
+        <div class="relative">
+          <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-stone-400"></i>
+          <input id="searchInput" type="text" placeholder="ค้นหาเลขเพลง ชื่อเพลง หรือเนื้อร้อง..." class="w-full pl-9 pr-8 py-2 text-sm rounded-xl bg-stone-100 dark:bg-slate-800 border border-transparent focus:border-sanctuary-500 dark:focus:border-amber-400 focus:bg-white dark:focus:bg-slate-950 outline-none transition" />
+          <button id="clearSearchBtn" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600 dark:hover:text-slate-200" aria-label="ล้างคำค้นหา">
+            <i data-lucide="x-circle" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+
+
+        <!-- Add Song, Weekly Setlist & Count -->
+        <div class="flex items-center justify-between gap-1.5 text-xs">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <button id="addSongBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-stone-900 text-white dark:bg-amber-500 dark:text-slate-950 hover:opacity-90 transition shrink-0">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              <span>เพิ่ม/วางเพลง</span>
+            </button>
+            <button id="setlistDrawerBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-sanctuary-100 text-sanctuary-900 dark:bg-slate-800 dark:text-amber-300 hover:bg-sanctuary-200 dark:hover:bg-slate-700 transition shrink-0">
+              <i data-lucide="calendar-days" class="w-3.5 h-3.5"></i>
+              <span>จัดการลิสต์เพลง</span>
+              <span id="setlistCountBadge" class="px-1.5 py-0.5 text-[11px] rounded-full bg-sanctuary-600 text-white dark:bg-amber-500 dark:text-slate-950 font-bold">0</span>
+            </button>
+          </div>
+          <span id="songCountLabel" class="text-stone-500 dark:text-slate-400 shrink-0">8 เพลง</span>
+        </div>
+      </div>
+
+      <!-- Song List -->
+      <div id="songListContainer" class="flex-1 overflow-y-auto divide-y divide-stone-100 dark:divide-slate-800/80">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Import/Export Footer -->
+      <div class="p-2.5 border-t border-stone-200 dark:border-slate-800 flex items-center justify-between gap-2 text-xs bg-stone-50/70 dark:bg-slate-900/70">
+        <button id="exportJsonBtn" type="button" class="flex-1 inline-flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg hover:bg-stone-200/70 dark:hover:bg-slate-800 text-stone-600 dark:text-slate-300 transition">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          <span>ส่งออก JSON</span>
+        </button>
+        <label class="flex-1 inline-flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg hover:bg-stone-200/70 dark:hover:bg-slate-800 text-stone-600 dark:text-slate-300 transition cursor-pointer">
+          <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+          <span>นำเข้า JSON</span>
+          <input id="importJsonInput" type="file" accept=".json" class="hidden" />
+        </label>
+      </div>
+    </aside>
+
+    <!-- Main Content: Song Reader -->
+    <main class="flex-1 min-w-0 flex flex-col">
+      <!-- Song Toolbar -->
+      <div id="songToolbar" class="sticky top-14 z-20 bg-sanctuary-50/95 dark:bg-slate-950/95 backdrop-blur border-b border-stone-200 dark:border-slate-800 px-3 sm:px-8 py-2.5">
+        <div class="max-w-3xl mx-auto flex flex-wrap items-center justify-between gap-2">
+          <!-- Left Controls: Chords + Transpose -->
+          <div class="flex items-center flex-wrap gap-1.5 sm:gap-2">
+            <button id="toggleChordsBtn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition">
+              <i data-lucide="music" class="w-3.5 h-3.5"></i>
+              <span id="toggleChordsLabel">ซ่อนคอร์ด</span>
+            </button>
+
+
+
+            <div id="transposeControls" class="inline-flex items-center rounded-lg border border-stone-200 dark:border-slate-700 bg-white dark:bg-slate-900 overflow-hidden">
+              <button id="transposeDownBtn" type="button" class="px-2.5 py-1.5 text-xs font-bold hover:bg-stone-100 dark:hover:bg-slate-800 transition" title="ลดคีย์ครึ่งเสียง" aria-label="ลดคีย์">-</button>
+              <span id="currentKeyBadge" class="px-2.5 py-1.5 text-xs font-bold text-sanctuary-700 dark:text-amber-400 border-x border-stone-200 dark:border-slate-700 min-w-[3.8rem] text-center">คีย์ G</span>
+              <button id="transposeUpBtn" type="button" class="px-2.5 py-1.5 text-xs font-bold hover:bg-stone-100 dark:hover:bg-slate-800 transition" title="เพิ่มคีย์ครึ่งเสียง" aria-label="เพิ่มคีย์">+</button>
+              <button id="transposeResetBtn" type="button" class="hidden px-2 py-1.5 text-xs text-stone-500 dark:text-slate-400 hover:bg-stone-100 dark:hover:bg-slate-800 border-l border-stone-200 dark:border-slate-700" title="รีเซ็ตคีย์เดิม">รีเซ็ต</button>
+            </div>
+          </div>
+
+          <!-- Right Controls: Font Size + Auto-scroll + Stage + Favorite + Setlist + Present -->
+          <div class="flex items-center flex-wrap gap-1.5">
+            <div class="inline-flex items-center rounded-lg border border-stone-200 dark:border-slate-700 bg-white dark:bg-slate-900 overflow-hidden">
+              <button id="fontDownBtn" type="button" class="px-2 py-1.5 text-xs font-semibold hover:bg-stone-100 dark:hover:bg-slate-800" title="ลดขนาดตัวอักษร">ก-</button>
+              <button id="fontUpBtn" type="button" class="px-2 py-1.5 text-xs font-semibold border-l border-stone-200 dark:border-slate-700 hover:bg-stone-100 dark:hover:bg-slate-800" title="เพิ่มขนาดตัวอักษร">ก+</button>
+            </div>
+
+            <div class="inline-flex items-center rounded-lg border border-stone-200 dark:border-slate-700 bg-white dark:bg-slate-900 overflow-hidden">
+              <button id="toolbarPrevSongBtn" type="button" class="px-2 py-1.5 text-xs font-bold hover:bg-stone-100 dark:hover:bg-slate-800 disabled:opacity-30 transition" title="เพลงก่อนหน้า" aria-label="เพลงก่อนหน้า">
+                <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
+              </button>
+              <button id="toolbarNextSongBtn" type="button" class="px-2 py-1.5 text-xs font-bold border-l border-stone-200 dark:border-slate-700 hover:bg-stone-100 dark:hover:bg-slate-800 disabled:opacity-30 transition" title="เพลงถัดไป" aria-label="เพลงถัดไป">
+                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-sanctuary-500/40 dark:border-amber-500/40 bg-sanctuary-100/70 dark:bg-amber-500/15 text-xs font-bold text-sanctuary-700 dark:text-amber-400" title="เลือกลิสต์เพลง">
+              <i data-lucide="list-music" class="w-3.5 h-3.5 shrink-0"></i>
+              <select id="toolbarWeekSelect" aria-label="เลือกลิสต์เพลง" class="bg-transparent text-xs font-bold text-sanctuary-700 dark:text-amber-400 outline-none cursor-pointer max-w-[10rem] truncate">
+              </select>
+            </div>
+
+            <button id="stageModeBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sanctuary-600 hover:bg-sanctuary-700 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-slate-950 text-xs font-semibold shadow-sm transition" title="โหมดแท่นโน้ตเต็มจอ">
+              <i data-lucide="maximize-2" class="w-4 h-4"></i>
+              <span class="hidden sm:inline" id="stageModeLabel">แท่นโน้ต</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Song Body -->
+      <div id="songReaderContainer" class="flex-1 px-3 sm:px-8 py-5 sm:py-8 space-y-4">
+
+
+        <div id="songReaderCard" class="max-w-3xl mx-auto bg-white dark:bg-slate-900 rounded-2xl border border-stone-200/80 dark:border-slate-800 shadow-sm p-4 sm:p-8">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Stage Mode Floating Bottom Bar -->
+  <div id="stageFloatingBar" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 hidden items-center gap-2 px-3 py-2 rounded-2xl bg-slate-900/95 border border-slate-700 shadow-2xl backdrop-blur text-white">
+    <button id="stagePrevSongBtn" type="button" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold disabled:opacity-30 transition">
+      <i data-lucide="skip-back" class="w-4 h-4"></i>
+      <span class="hidden sm:inline">เพลงก่อนหน้า</span>
+    </button>
+    <span id="stageSetlistPos" class="text-xs font-mono text-amber-400 px-2 whitespace-nowrap">เพลง 1/2</span>
+    <button id="stageNextSongBtn" type="button" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold disabled:opacity-30 transition">
+      <span class="hidden sm:inline">เพลงถัดไป</span>
+      <i data-lucide="skip-forward" class="w-4 h-4"></i>
+    </button>
+    <div class="w-px h-6 bg-slate-700 mx-0.5"></div>
+    <button id="exitStageBtn" type="button" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200">
+      ออก
+    </button>
+  </div>
+
+  <!-- Weekly Setlist Drawer -->
+  <div id="setlistOverlay" class="fixed inset-0 bg-black/50 z-50 hidden"></div>
+  <aside id="setlistDrawer" class="fixed inset-y-0 right-0 z-50 w-80 sm:w-96 bg-white dark:bg-slate-900 border-l border-stone-200 dark:border-slate-800 shadow-xl flex flex-col transform translate-x-full transition-transform duration-200">
+    <div class="p-4 border-b border-stone-200 dark:border-slate-800 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <i data-lucide="calendar-days" class="w-5 h-5 text-sanctuary-600 dark:text-amber-400"></i>
+        <h2 class="font-bold text-base">จัดการลิสต์เพลง</h2>
+      </div>
+      <button id="closeSetlistBtn" type="button" class="p-1.5 rounded-lg hover:bg-stone-100 dark:hover:bg-slate-800" aria-label="ปิดหน้าต่างลำดับเพลง">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+
+    <!-- Week Selector & Create Week -->
+    <div class="p-3 border-b border-stone-200 dark:border-slate-800 space-y-2 bg-stone-50/60 dark:bg-slate-900/60">
+      <div class="flex items-center gap-1.5">
+        <select id="weekSelect" class="flex-1 px-2.5 py-2 rounded-lg bg-white dark:bg-slate-800 border border-stone-200 dark:border-slate-700 text-xs font-semibold outline-none"></select>
+        <button id="newWeekBtn" type="button" class="px-2.5 py-2 rounded-lg bg-sanctuary-600 dark:bg-amber-500 text-white dark:text-slate-950 text-xs font-bold hover:opacity-90 shrink-0" title="สร้างลิสต์สัปดาห์ใหม่">
+          + สัปดาห์
+        </button>
+        <button id="deleteWeekBtn" type="button" class="p-2 rounded-lg border border-stone-200 dark:border-slate-700 text-stone-500 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/30 shrink-0" title="ลบสัปดาห์นี้">
+          <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+      <div id="newWeekInputRow" class="hidden flex items-center gap-1.5">
+        <input id="newWeekNameInput" type="text" placeholder="เช่น อาทิตย์ 20 ธ.ค. 2026" class="flex-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-stone-300 dark:border-slate-700 text-xs outline-none" />
+        <button id="confirmNewWeekBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-semibold">สร้าง</button>
+        <button id="cancelNewWeekBtn" type="button" class="px-2 py-1.5 rounded-lg text-xs text-stone-500 hover:bg-stone-200 dark:hover:bg-slate-800">ยกเลิก</button>
+      </div>
+    </div>
+
+    <div id="setlistItemsContainer" class="flex-1 overflow-y-auto p-3 space-y-2">
+      <!-- Rendered by JS -->
+    </div>
+    <div class="p-4 border-t border-stone-200 dark:border-slate-800 space-y-2 bg-stone-50 dark:bg-slate-900/80">
+      <button id="pickSongsForSetlistBtn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-sanctuary-600 hover:bg-sanctuary-700 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-slate-950 font-semibold text-sm flex items-center justify-center gap-2 transition">
+        <i data-lucide="plus" class="w-4 h-4"></i>
+        <span>เพิ่ม/วางเพลง</span>
+      </button>
+      <button id="clearSetlistBtn" type="button" class="w-full py-2 px-4 rounded-xl border border-stone-200 dark:border-slate-700 text-xs font-medium text-stone-600 dark:text-slate-300 hover:bg-stone-100 dark:hover:bg-slate-800 transition">
+        ล้างเพลงในสัปดาห์นี้
+      </button>
+    </div>
+  </aside>
+
+  <!-- Add / Edit Song Modal (Supports Smart Paste Text) -->
+  <div id="addSongModal" class="fixed inset-0 z-50 bg-black/60 hidden items-center justify-center p-3 sm:p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-stone-200 dark:border-slate-800 max-w-2xl w-full max-h-[92vh] flex flex-col shadow-2xl">
+      <div class="p-4 border-b border-stone-200 dark:border-slate-800 flex items-center justify-between">
+        <div>
+          <h2 id="songModalTitle" class="font-bold text-base">เพิ่มเพลงใหม่ (รองรับก๊อปปี้ข้อความมาวาง)</h2>
+          <p class="text-[11px] text-stone-500 dark:text-slate-400">วางเนื้อเพลงที่มีคอร์ดอยู่บรรทัดบน หรือคอร์ดในวงเล็บ [G] ระบบจะแปลงให้อัตโนมัติ</p>
+        </div>
+        <button id="closeAddModalBtn" type="button" class="p-1.5 rounded-lg hover:bg-stone-100 dark:hover:bg-slate-800">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="addSongForm" class="p-4 space-y-3 overflow-y-auto flex-1 text-sm">
+        <input type="hidden" id="editingSongId" value="" />
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-medium text-stone-500 dark:text-slate-400 mb-1">ชื่อเพลง *</label>
+            <input id="newSongTitle" type="text" required placeholder="เช่น ขอบพระคุณพระเจ้า" class="w-full px-3 py-2 rounded-lg bg-stone-100 dark:bg-slate-800 outline-none focus:ring-2 focus:ring-amber-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-stone-500 dark:text-slate-400 mb-1">คีย์เพลง</label>
+            <select id="newSongKey" class="w-full px-3 py-2 rounded-lg bg-stone-100 dark:bg-slate-800 outline-none">
+              <option value="C">C</option>
+              <option value="C#">C#</option>
+              <option value="D">D</option>
+              <option value="Eb">Eb</option>
+              <option value="E">E</option>
+              <option value="F">F</option>
+              <option value="F#">F#</option>
+              <option value="G" selected>G</option>
+              <option value="Ab">Ab</option>
+              <option value="A">A</option>
+              <option value="Bb">Bb</option>
+              <option value="B">B</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <div class="inline-flex rounded-lg bg-stone-100 dark:bg-slate-800 p-0.5 text-xs font-semibold">
+              <button id="tabTextEditorBtn" type="button" class="px-3 py-1.5 rounded-md bg-white dark:bg-slate-900 shadow-sm text-stone-900 dark:text-amber-400 transition">พิมพ์ / วางข้อความ</button>
+              <button id="tabVisualEditorBtn" type="button" class="px-3 py-1.5 rounded-md text-stone-500 dark:text-slate-400 hover:text-stone-800 dark:hover:text-slate-200 transition flex items-center gap-1">
+                <i data-lucide="grip-horizontal" class="w-3.5 h-3.5"></i>
+                <span>ลากวางคอร์ด (Visual)</span>
+              </button>
+            </div>
+            <div id="textEditorTools" class="flex items-center gap-2">
+              <button id="insertSamplePasteBtn" type="button" class="text-[11px] font-semibold text-sanctuary-600 dark:text-amber-400 hover:underline">ใส่ตัวอย่างข้อความ</button>
+              <button id="previewPasteBtn" type="button" class="text-[11px] font-semibold px-2 py-0.5 rounded bg-stone-200 dark:bg-slate-800 hover:opacity-80">ดูตัวอย่างผลลัพธ์</button>
+            </div>
+          </div>
+
+          <div id="textEditorPane">
+            <textarea id="newSongLyrics" rows="8" required placeholder="วางข้อความที่ก๊อปปี้มาได้เลย เช่น:&#10;Verse 1&#10;G          D         Em&#10;ทรงเป็นกำลัง ยามข้าอ่อนแอ&#10;&#10;หรือแบบวงเล็บ: [G]ทรงเป็นกำ[D]ลัง" class="w-full px-3 py-2 rounded-lg bg-stone-100 dark:bg-slate-800 outline-none focus:ring-2 focus:ring-amber-500 font-mono text-xs leading-relaxed"></textarea>
+          </div>
+
+          <div id="visualChordEditorPane" class="hidden space-y-2.5">
+            <div class="p-2.5 rounded-xl bg-stone-100 dark:bg-slate-800/80 border border-stone-200 dark:border-slate-700 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-[11px] text-stone-500 dark:text-slate-400">ลากคอร์ดหรือ <strong class="text-amber-400">/</strong> ไปวางเหนือคำ (วาง 2 คอร์ดใน 1 จังหวะได้ เช่น G / D) · กด <strong class="text-rose-400">×</strong> ที่คอร์ดเพื่อลบ</span>
+                <button id="eraserModeBtn" type="button" class="px-2 py-0.5 rounded-md border border-stone-300 dark:border-slate-600 text-[11px] font-semibold hover:bg-rose-500/20 hover:text-rose-300 hover:border-rose-400 transition">โหมดยางลบ</button>
+              </div>
+              <div class="flex items-center gap-1 overflow-x-auto no-scrollbar pb-0.5" id="paletteRootBar">
+                <!-- Rendered by JS -->
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5 max-h-28 overflow-y-auto" id="chordPaletteContainer">
+                <!-- Rendered by JS -->
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-stone-200/70 dark:border-slate-700/70">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[11px] text-stone-500 dark:text-slate-400">แบ่งจังหวะ:</span>
+                  <button type="button" draggable="true" data-symbol-chip="/" class="px-2.5 py-1 rounded-lg font-mono text-xs font-bold bg-slate-700 text-amber-300 border border-amber-500/40 cursor-grab active:cursor-grabbing hover:border-amber-400" title="ลาก / วางระหว่างคอร์ดเพื่อแบ่งจังหวะ">/</button>
+                  <button type="button" draggable="true" data-symbol-chip="|" class="px-2.5 py-1 rounded-lg font-mono text-xs font-bold bg-slate-700 text-amber-300 border border-amber-500/40 cursor-grab active:cursor-grabbing hover:border-amber-400" title="ลาก | เพื่อแบ่งห้องเพลง">|</button>
+                  <button type="button" draggable="true" data-symbol-chip="()" class="px-2 py-1 rounded-lg font-mono text-xs font-bold bg-slate-700 text-amber-300 border border-amber-500/40 cursor-grab active:cursor-grabbing hover:border-amber-400" title="ลากวางทับคอร์ดเพื่อใส่วงเล็บครอบ (เช่น (G))">( )</button>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <input id="customChordInput" type="text" placeholder="เพิ่มคอร์ดอื่น เช่น Asus4" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-700 text-xs w-36 sm:w-44 outline-none focus:border-amber-500" />
+                  <button id="addCustomChordBtn" type="button" class="px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 text-xs font-bold hover:opacity-90">+ เพิ่มคอร์ด</button>
+                </div>
+              </div>
+            </div>
+            <div id="visualChordLinesContainer" class="p-3 rounded-xl bg-stone-50 dark:bg-slate-950 border border-stone-200 dark:border-slate-800 max-h-72 overflow-y-auto space-y-4">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+        </div>
+
+        <div id="autoAnalysisBanner" class="hidden px-3 py-2 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-2 min-w-0">
+            <i data-lucide="sparkles" class="w-4 h-4 text-amber-400 shrink-0"></i>
+            <span id="autoAnalysisText" class="text-amber-300 font-medium truncate">วิเคราะห์อัตโนมัติ...</span>
+          </div>
+          <button id="reanalyzeSongBtn" type="button" class="shrink-0 px-2 py-0.5 rounded bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 font-semibold">วิเคราะห์ใหม่</button>
+        </div>
+
+        <div id="pastePreviewBox" class="hidden p-3 rounded-xl bg-stone-50 dark:bg-slate-950 border border-stone-200 dark:border-slate-800 max-h-40 overflow-y-auto text-xs">
+          <!-- Live preview of parsed chords -->
+        </div>
+
+        <div class="pt-2 space-y-2">
+          <div id="deleteSongConfirmRow" class="hidden p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/30 flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-rose-600 dark:text-rose-400">ยืนยันลบเพลงนี้ออกจากสารบัญและลิสต์?</span>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button id="cancelDeleteSongBtn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium hover:bg-stone-200 dark:hover:bg-slate-800">ยกเลิก</button>
+              <button id="confirmDeleteSongBtn" type="button" class="px-3 py-1 rounded-lg text-xs font-bold bg-rose-600 hover:bg-rose-500 text-white">ยืนยันลบ</button>
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <button id="deleteSongInModalBtn" type="button" class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold text-rose-600 dark:text-rose-400 border border-rose-500/30 hover:bg-rose-500/10 transition">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              <span>ลบเพลงนี้</span>
+            </button>
+            <div class="flex items-center gap-2 ml-auto">
+              <button id="cancelAddModalBtn" type="button" class="px-4 py-2 rounded-lg text-xs font-medium hover:bg-stone-100 dark:hover:bg-slate-800">ยกเลิก</button>
+              <button type="submit" class="px-4 py-2 rounded-lg text-xs font-semibold bg-sanctuary-600 dark:bg-amber-500 text-white dark:text-slate-950 hover:opacity-90">บันทึกเพลง</button>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Presentation / Projector Mode Overlay -->
+  <div id="presentationOverlay" class="fixed inset-0 z-50 bg-slate-950 text-white hidden flex-col justify-between select-none">
+    <div class="px-6 py-4 flex items-center justify-between border-b border-slate-800/80">
+      <div class="min-w-0">
+        <div id="presSongTitle" class="text-sm sm:text-base font-bold text-amber-400 truncate">พระคุณพระเจ้า</div>
+        <div id="presSectionLabel" class="text-xs text-slate-400">ข้อ 1</div>
+      </div>
+      <div class="flex items-center gap-3 shrink-0">
+        <span id="presSlideCounter" class="text-xs sm:text-sm font-mono text-slate-300 bg-slate-800 px-2.5 py-1 rounded-full">1 / 5</span>
+        <button id="closePresBtn" type="button" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition" title="ออกจากโหมดฉายสไลด์ (Esc)">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="presSlideBody" class="flex-1 flex items-center justify-center px-6 sm:px-16 py-8 text-center overflow-y-auto">
+      <!-- Rendered by JS -->
+    </div>
+
+    <div class="px-6 py-4 border-t border-slate-800/80 flex items-center justify-between gap-4">
+      <button id="presPrevBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-medium disabled:opacity-30 transition">
+        <i data-lucide="chevron-left" class="w-4 h-4"></i>
+        <span>ก่อนหน้า</span>
+      </button>
+      <div id="presDots" class="hidden sm:flex items-center gap-1.5 flex-wrap justify-center"></div>
+      <button id="presNextBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-bold disabled:opacity-30 transition">
+        <span>ถัดไป</span>
+        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Pick Songs from Catalog for Weekly Setlist Modal -->
+  <div id="pickSetlistSongModal" class="fixed inset-0 z-50 bg-black/60 hidden items-center justify-center p-3 sm:p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-stone-200 dark:border-slate-800 max-w-lg w-full max-h-[88vh] flex flex-col shadow-2xl">
+      <div class="p-4 border-b border-stone-200 dark:border-slate-800 flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <h2 class="font-bold text-base">เลือกเพลงเข้าลิสต์</h2>
+          <p id="pickSetlistWeekSubtitle" class="text-xs text-amber-600 dark:text-amber-400 truncate"></p>
+        </div>
+        <button id="closePickSetlistModalBtn" type="button" class="p-1.5 rounded-lg hover:bg-stone-100 dark:hover:bg-slate-800" aria-label="ปิดหน้าต่างเลือกเพลง">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-3 border-b border-stone-200 dark:border-slate-800 flex items-center gap-2">
+        <div class="relative flex-1">
+          <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-stone-400"></i>
+          <input id="pickSetlistSearchInput" type="text" placeholder="ค้นหาชื่อเพลง หรือเนื้อร้อง..." class="w-full pl-9 pr-3 py-2 text-xs sm:text-sm rounded-xl bg-stone-100 dark:bg-slate-800 outline-none focus:ring-2 focus:ring-amber-500" />
+        </div>
+        <button id="pickModalNewSongBtn" type="button" class="px-3 py-2 rounded-xl border border-stone-200 dark:border-slate-700 hover:bg-stone-100 dark:hover:bg-slate-800 text-xs font-semibold shrink-0 flex items-center gap-1 transition" title="เพิ่มเพลงใหม่เข้าสารบัญ">
+          <i data-lucide="file-plus" class="w-3.5 h-3.5 text-amber-500"></i>
+          <span>สร้างเพลงใหม่</span>
+        </button>
+      </div>
+      <div id="pickSetlistSongList" class="flex-1 overflow-y-auto p-3 space-y-2">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Inline Chord Popup (Guitar + Piano on Tap) -->
+  <div id="chordPopupCard" class="fixed bottom-4 right-4 left-4 sm:left-auto sm:w-96 z-40 hidden bg-white dark:bg-slate-900 border border-amber-500/50 rounded-2xl shadow-2xl p-4">
+    <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-stone-200 dark:border-slate-800">
+      <div class="flex items-center gap-2">
+        <span id="chordPopupTitle" class="font-mono font-bold text-lg text-sanctuary-700 dark:text-amber-400">G</span>
+        <span id="chordPopupNotes" class="text-xs text-stone-500 dark:text-slate-400"></span>
+      </div>
+      <button id="closeChordPopupBtn" type="button" class="p-1.5 rounded-lg text-stone-400 hover:bg-stone-100 dark:hover:bg-slate-800" aria-label="ปิดหน้าต่างคอร์ด">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+    <div id="chordPopupBody" class="grid grid-cols-2 gap-3 items-center">
+      <!-- Guitar + Piano SVGs -->
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastEl" class="fixed bottom-16 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-stone-900 dark:bg-slate-800 border border-stone-700 text-white text-xs sm:text-sm font-medium shadow-lg opacity-0 pointer-events-none transition-opacity duration-200">
+    บันทึกแล้ว
+  </div>
+
+  <script>
+    // --- Initial Grounded Thai Church Hymns ---
+    const DEFAULT_SONGS = [
+      {
+        id: 'song-001',
+        number: '001',
+        title: 'พระคุณพระเจ้า',
+        engTitle: 'Amazing Grace',
+        key: 'G',
+        category: 'พระคุณและความรอด',
+        tempo: 'ช้า-กลาง',
+        sections: [
+          {
+            label: 'ข้อ 1',
+            lines: [
+              '[G]พระคุณพระ[G7]เจ้านั้น[C]แสนชื่น[G]ใจ',
+              'ช่วย[G]ได้คน[Em]ชั่วอย่าง[A7]ฉัน[D]',
+              'ครั้ง[G]นั้นฉัน[G7]หลง พระ[C]องค์ตาม[G]หา',
+              'ตา[G]บอดแต่[D7]ฉันเห็น[G]แล้ว'
+            ]
+          },
+          {
+            label: 'ข้อ 2',
+            lines: [
+              '[G]บ่วงมารวาง[G7]ไว้ ทุกข์[C]ภัยหลาย[G]อย่าง',
+              'ตาม[G]ทางฉัน[Em]พ้นมา[A7]แล้ว[D]',
+              'แต่[G]เพราะพระ[G7]คุณ ฉัน[C]จึงคลาด[G]แคล้ว',
+              'พระ[G]องค์นำ[D7]ฉันกลับ[G]บ้าน'
+            ]
+          },
+          {
+            label: 'ข้อ 3',
+            lines: [
+              '[G]พระคุณสอน[G7]ให้ ใจ[C]ฉันยำ[G]เกรง',
+              'เร่ง[G]ให้ความ[Em]กลัวต้อง[A7]หนี[D]',
+              'พระ[G]คุณอัน[G7]เลิศ ประ[C]เสริฐยิ่ง[G]ใหญ่',
+              'ไม่[G]มีหมู่[D7]มารได้[G]ชัย'
+            ]
+          },
+          {
+            label: 'ข้อ 4',
+            lines: [
+              '[G]พระเจ้าประ[G7]ทาน แต่[C]สิ่งที่ดี[G]',
+              'พระ[G]ธรรมให้[Em]มีความ[A7]หวัง[D]',
+              'พระ[G]องค์คุ้ม[G7]ครอง ป้อง[C]กันทุก[G]ที',
+              'เมื่อ[G]มีสิ่ง[D7]ชั่วบี[G]ฑา'
+            ]
+          },
+          {
+            label: 'ข้อ 5',
+            lines: [
+              '[G]เมื่อเราได้[G7]ไป อยู่[C]เมืองส[G]วรรค์',
+              'ช้า[G]นานนับ[Em]หลายพัน[A7]ปี[D]',
+              'ยัง[G]มีเว[G7]ลา ร้อง[C]เพลงสรร[G]เสริญ',
+              'เท่า[G]กันกับ[D7]เมื่อเริ่ม[G]ต้น'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'song-002',
+        number: '002',
+        title: 'พระเจ้ายิ่งใหญ่',
+        engTitle: 'How Great Thou Art',
+        key: 'A',
+        category: 'สรรเสริญ',
+        tempo: 'กลาง',
+        sections: [
+          {
+            label: 'ข้อ 1',
+            lines: [
+              '[A]พระองค์เจ้า[A7]ข้า ข้าเฝ้ามองดูด้วยยำ[D]เกรง',
+              'เพราะพระองค์[A]เอง เป็น[E7]ผู้สร้างจักร[A]วาล[E]',
+              '[A]เมื่อมองดู[A7]ดาว เมื่อคราวยินเสียงฟ้าคำ[D]ราม',
+              'เห็นฝีพระ[A]หัตถ์ ของ[E7]พระองค์บนท้อง[A]ฟ้า[E7]'
+            ]
+          },
+          {
+            label: 'รับ (Chorus)',
+            lines: [
+              '[A]จิตข้าสรร[D]เสริญ พระ[A]เจ้าองค์[E]พระผู้[F#m]ช่วย',
+              'พระเจ้ายิ่ง[E]ใหญ่[E7] พระเจ้ายิ่ง[A]ใหญ่[E7]',
+              '[A]จิตข้าสรร[D]เสริญ พระ[A]เจ้าองค์[E]พระผู้[F#m]ช่วย',
+              'พระเจ้ายิ่ง[E]ใหญ่[E7] พระเจ้ายิ่ง[A]ใหญ่'
+            ]
+          },
+          {
+            label: 'ข้อ 2',
+            lines: [
+              '[A]เมื่อข้าคิด[A7]ถึง พระเจ้าผู้ไม่ทรงเสีย[D]ดาย',
+              'พระบุตรองค์[A]เดียว เสด็จ[E7]มาเป็นผู้[A]ไถ่[E]',
+              '[A]ถูกทรมาน[A7] ตรึงไว้บนกางเขนเพื่อ[D]ข้า',
+              'ข้าขอบพระ[A]คุณ ที่[E7]พระองค์ทรงเมต[A]ตา[E7]'
+            ]
+          },
+          {
+            label: 'ข้อ 3',
+            lines: [
+              '[A]พระคริสต์กลับ[A7]มา ด้วยเสียงแตรดังก้องเว[D]หา',
+              'เพื่อมารับ[A]ข้า กลับไป[E7]อยู่ในเมือง[A]ฟ้า[E]',
+              '[A]ข้าจะกราบ[A7]ลง ที่พระบาทาด้วยถ่อม[D]ใจ',
+              'และสรรเสริญ[A]ว่า พระ[E7]เจ้าของข้ายิ่ง[A]ใหญ่'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'song-003',
+        number: '003',
+        title: 'ความรักมั่นคงของพระเจ้า',
+        engTitle: 'The Steadfast Love of the Lord',
+        key: 'D',
+        category: 'นมัสการ',
+        tempo: 'ช้า',
+        sections: [
+          {
+            label: 'เนื้อร้อง',
+            lines: [
+              '[D]ความรักมั่น[Bm7]คงของพระ[G]เจ้าไม่เคยยั้ง[D]หยุด[A]',
+              '[D]พระเมตตา[Bm7]คุณหลั่งลง[G]มาอยู่เส[Asus]มอ[A]',
+              '[G]ใหม่ทุก[A7]เช้าเร้าในดวง[F#m]ใจ ซาบซึ้งทุก[Bm]ทุกวันใหม่',
+              '[G]พระองค์ทรงความ[A7]เที่ยงตรงยิ่ง[D]นัก[D7]',
+              '[G]พระองค์ทรงความ[A7]เที่ยงตรง[D]...'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'song-004',
+        number: '004',
+        title: 'ทรงเป็นกำลัง',
+        engTitle: 'You Are My All in All',
+        key: 'G',
+        category: 'นมัสการ',
+        tempo: 'กลาง',
+        sections: [
+          {
+            label: 'ข้อ 1',
+            lines: [
+              '[G]ทรงเป็นกำ[D]ลัง ยามข้าอ่อน[Em]แอ',
+              'เป็นคลังสม[D]บัติที่ข้าตาม[C]หา',
+              '[G]พระองค์ทรง[D]เป็นทุก[G]สิ่ง[D]',
+              '[G]แสวงหาพระ[D]องค์ ดังเพชรล้ำ[Em]ค่า',
+              'หากข้าล้ม[D]เลิก ข้าไร้ปัญ[C]ญา',
+              '[G]พระองค์ทรง[D]เป็นทุก[G]สิ่ง[D]'
+            ]
+          },
+          {
+            label: 'รับ (Chorus)',
+            lines: [
+              '[G]เย[D]ซู บุตร[Em]พระเจ้า[G] ยก[C]ย่องนาม[D]พระองค์[G][D]',
+              '[G]เย[D]ซู บุตร[Em]พระเจ้า[G] ยก[C]ย่องนาม[D]พระองค์[G]'
+            ]
+          },
+          {
+            label: 'ข้อ 2',
+            lines: [
+              '[G]ยกโทษความ[D]บาป ความกลัว ความ[Em]อาย',
+              'ให้ลุกขึ้น[D]ใหม่ ข้าขอเทิด[C]ทูน',
+              '[G]พระองค์ทรง[D]เป็นทุก[G]สิ่ง[D]',
+              '[G]ยามข้าล้ม[D]ลง ทรงยกข้า[Em]ขึ้น',
+              'ยามข้าแห้ง[D]เหี่ยว ทรงเติมใจ[C]ข้า',
+              '[G]พระองค์ทรง[D]เป็นทุก[G]สิ่ง'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'song-005',
+        number: '005',
+        title: 'พระเยซูรักฉัน',
+        engTitle: 'Jesus Loves Me',
+        key: 'C',
+        category: 'อธิษฐานและหนุนใจ',
+        tempo: 'กลาง',
+        sections: [
+          {
+            label: 'ข้อ 1',
+            lines: [
+              '[C]พระเยซูรักฉันรู้แน่',
+              '[F]พระคัมภีร์มี[C]สอนไว้แท้',
+              'แม้ตัวฉันอ่อนหย่อน[F]แรง',
+              'แต่พระคริสต์ทรง[C]ฤทธิ์[G7]เข้ม[C]แข็ง'
+            ]
+          },
+          {
+            label: 'รับ (Chorus)',
+            lines: [
+              '[C]พระเยซูรัก[F]ฉัน พระเย[C]ซูรัก[G]ฉัน',
+              '[C]พระคัมภีร์สั่ง[F]สอน จึงรู้[C]ดังนั้น[G7]แน่[C]นอน'
+            ]
+          },
+          {
+            label: 'ข้อ 2',
+            lines: [
+              '[C]พระเยซูเอ็นดูรักฉัน',
+              '[F]สิ้นพระชนม์เพื่อ[C]เปิดสวรรค์',
+              'โดยยอมตายบนไม้กาง[F]เขน',
+              'ช่วยเด็กทั้งหลาย[C]พ้น[G7]บาป[C]เวร'
+            ]
+          },
+          {
+            label: 'ข้อ 3',
+            lines: [
+              '[C]พระเยซูรักฉันอยู่ใกล้',
+              '[F]มิทิ้งขว้างใน[C]ทางใดๆ',
+              'ฉันจะรักจนถึงวัน[F]นั้น',
+              'พระองค์มาพา[C]ไป[G7]ส[C]วรรค์'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'song-006',
+        number: '006',
+        title: 'มีสหายเลิศคือพระเยซู',
+        engTitle: 'What a Friend We Have in Jesus',
+        key: 'F',
+        category: 'อธิษฐานและหนุนใจ',
+        tempo: 'ช้า-กลาง',
+        sections: [
+          {
+            label: 'ข้อ 1',
+            lines: [
+              '[F]มีสหายเลิศคือพระเยซู [Bb]ผู้ได้แบกบาปทุกข์ของ[F]เรา',
+              'มีอะไรรบกวนให้โศกเศร้า [C7]จงรีบเร่งนำมาเข้าเฝ้า',
+              '[F]เหตุไฉนเราลืมพระเจ้าบ่อย [Bb]ใจเป็นทุกข์โดยไม่มี[F]เหตุ',
+              'เพราะการไหว้วอนเราได้ท้อถอย [C7]ไม่ได้ทูลผู้ทรงฤทธิ์[F]เดช'
+            ]
+          },
+          {
+            label: 'ข้อ 2',
+            lines: [
+              '[F]เราเป็นทุกข์เพราะถูกล่อลวงหรือ [Bb]เคยเดือดร้อนลำบากหรือ[F]เปล่า',
+              'ไม่ควรย่อท้อหรือใจห่อเหี่ยว [C7]แต่เร่งนำทุกสิ่งเข้าเฝ้า',
+              '[F]เราจะหาสหายที่วางใจ [Bb]แก้ความทุกข์ลำบากเรา[F]ได้',
+              'เพราะพระเยซูทราบความทุกข์นั้น [C7]จงทูลทุกสิ่งต่อพระ[F]องค์'
+            ]
+          },
+          {
+            label: 'ข้อ 3',
+            lines: [
+              '[F]เมื่อเหน็ดเหนื่อยเพราะแบกภาระหนัก [Bb]เหลือกำลังและเราหมด[F]แรง',
+              'ผู้ประเสริฐทรงช่วยศิษย์ที่รัก [C7]ให้เราอ้อนวอนต่อพระองค์',
+              '[F]ถ้าสหายดูหมิ่นเกลียดชังท่าน [Bb]จงเร่งนำทุกสิ่งเข้า[F]เฝ้า',
+              'แล้วทรงยื่นพระหัตถ์รับท่านไว้ [C7]ท่านจึงได้รับความบรร[F]เทา'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'song-007',
+        number: '007',
+        title: 'พระเจ้าทรงเป็นผู้เลี้ยงที่รัก',
+        engTitle: 'The King of Love My Shepherd Is',
+        key: 'C',
+        category: 'อธิษฐานและหนุนใจ',
+        tempo: 'ช้า',
+        sections: [
+          {
+            label: 'ข้อ 1',
+            lines: [
+              '[C]พระเจ้าทรงเป็นผู้เลี้ยงที่รัก [G]พระคุณพระ[G7]องค์ไม่สูญ[C]หาย',
+              'ข้า[C7]ไม่ขัดสนลำ[F]บากมาก[Dm]นัก เพราะ[C]ทรงพิทักษ์[G7]รักษา[C]ไว้'
+            ]
+          },
+          {
+            label: 'ข้อ 2',
+            lines: [
+              '[C]พระองค์ทรงทำให้ข้านอนลง [G]ในทุ่งที่[G7]หญ้าเขียวสด[C]มี',
+              'ทรง[C7]นำวิญญาณข้า[F]ไปริม[Dm]ธาร ทรง[C]เลี้ยงด้วยทิพย์[G7]อาหาร[C]ดี'
+            ]
+          },
+          {
+            label: 'ข้อ 3',
+            lines: [
+              '[C]เมื่อเดินตามหุบเขาเงาความตาย [G]ไม่กลัวพระ[G7]เจ้าทรงอยู่[C]ด้วย',
+              'ค[C7]ทาและธารพระ[F]กรปลอบ[Dm]โยน พระ[C]องค์สถิต[G7]อยู่ชู[C]ช่วย'
+            ]
+          },
+          {
+            label: 'ข้อ 4',
+            lines: [
+              '[C]แท้จริงความดีความรักมั่นคง [G]จะติดตาม[G7]ข้าตลอด[C]ไป',
+              'และ[C7]ข้าจะอยู่ใน[F]พระนิ[Dm]เวศน์ พระ[C]เจ้าของข้า[G7]เสมอ[C]ไป'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'song-008',
+        number: '008',
+        title: 'ราตรีสงัด ราตรีสวัสดิ์',
+        engTitle: 'Silent Night',
+        key: 'C',
+        category: 'เทศกาลคริสต์มาส',
+        tempo: 'ช้า',
+        sections: [
+          {
+            label: 'ข้อ 1',
+            lines: [
+              '[C]ราตรีสงัด! ราตรีสวัสดิ์!',
+              '[G]แสนสงบ[G7]และเจิด[C]จ้า',
+              '[F]รอบมารดรและกุมารา[C]',
+              '[F]ทารกบริสุทธิ์ละ[C]ไม',
+              '[G]บรรทมเป็น[G7]สุขส[C]บาย บรร[G]ทมเป็นสุขส[C]บาย'
+            ]
+          },
+          {
+            label: 'ข้อ 2',
+            lines: [
+              '[C]ราตรีสงัด! ราตรีสวัสดิ์!',
+              '[G]คนเลี้ยงแกะ[G7]ตกใจ[C]กลัว!',
+              '[F]แสงแห่งสิริส่องมา[C]ทั่ว',
+              '[F]ชาวสวรรค์ร้องอาเลลู[C]ยา!',
+              '[G]องค์พระคริสต์[G7]ประสูติ[C]มา! องค์[G]พระคริสต์ประสูติ[C]มา!'
+            ]
+          },
+          {
+            label: 'ข้อ 3',
+            lines: [
+              '[C]ราตรีสงัด! ราตรีสวัสดิ์!',
+              '[G]องค์พระบุตร[G7]แสงแห่ง[C]รัก',
+              '[F]ฉายรัศมีจากพระ[C]พักตร์',
+              '[F]พร้อมพระการุณไถ่ประ[C]ชา',
+              '[G]พระเยซู[G7]ประสูติ[C]มา พระ[G]เยซูประสูติ[C]มา'
+            ]
+          }
+        ]
+      }
+    ];
+
+    const CATEGORIES = [
+      'ทั้งหมด',
+      'รายการโปรด',
+      'นมัสการ',
+      'สรรเสริญ',
+      'พระคุณและความรอด',
+      'อธิษฐานและหนุนใจ',
+      'เทศกาลคริสต์มาส'
+    ];
+
+    const CHROMATIC_SHARP = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+    const CHROMATIC_FLAT  = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
+    const NOTE_TO_INDEX = {
+      'C': 0, 'B#': 0,
+      'C#': 1, 'Db': 1,
+      'D': 2,
+      'D#': 3, 'Eb': 3,
+      'E': 4, 'Fb': 4,
+      'F': 5, 'E#': 5,
+      'F#': 6, 'Gb': 6,
+      'G': 7,
+      'G#': 8, 'Ab': 8,
+      'A': 9,
+      'A#': 10, 'Bb': 10,
+      'B': 11, 'Cb': 11
+    };
+
+    const CHORD_TOKEN_RE = /^[A-G][#b]?(?:maj|min|m|dim|aug|sus|add|M)?[0-9]*(?:\([#b0-9]+\))?(?:\/[A-G][#b]?)?$/;
+
+    // --- State ---
+    let state = {
+      songs: [],
+      activeSongId: 'song-001',
+      searchQuery: '',
+      activeCategory: 'ทั้งหมด',
+      showChords: true,
+      transposeSteps: 0,
+      fontSizeIndex: 1, // 0: sm, 1: md, 2: lg, 3: xl
+      favorites: [],
+      weeklySetlists: [
+        {
+          id: 'week-default',
+          name: 'อาทิตย์นี้ (ตัวอย่าง)',
+          items: [
+            { songId: 'song-001', transpose: 0 },
+            { songId: 'song-004', transpose: 0 }
+          ]
+        }
+      ],
+      activeWeekId: 'week-default',
+      activeSetlistIdx: -1,
+      darkMode: true,
+      stageMode: false,
+      chordChartOpen: false,
+      chordChartInstrument: 'guitar',
+      presentation: {
+        open: false,
+        slides: [],
+        slideIndex: 0
+      }
+    };
+
+
+    const FONT_CLASSES = [
+      { lyric: 'text-sm sm:text-base', chord: 'text-xs' },
+      { lyric: 'text-base sm:text-lg', chord: 'text-xs sm:text-sm' },
+      { lyric: 'text-lg sm:text-xl', chord: 'text-sm sm:text-base' },
+      { lyric: 'text-xl sm:text-2xl', chord: 'text-base sm:text-lg' }
+    ];
+
+    // --- Storage Helpers ---
+    function loadPersistedState() {
+      try {
+        const savedSongs = localStorage.getItem('church_songbook_songs');
+        state.songs = savedSongs ? JSON.parse(savedSongs) : JSON.parse(JSON.stringify(DEFAULT_SONGS));
+        const savedFavs = localStorage.getItem('church_songbook_favs');
+        if (savedFavs) state.favorites = JSON.parse(savedFavs);
+
+        const savedWeeks = localStorage.getItem('church_songbook_weeks');
+        if (savedWeeks) {
+          const parsedWeeks = JSON.parse(savedWeeks);
+          if (Array.isArray(parsedWeeks) && parsedWeeks.length > 0) {
+            state.weeklySetlists = parsedWeeks;
+          }
+        } else {
+          // Migrate legacy setlist if present
+          const legacy = localStorage.getItem('church_songbook_setlist');
+          if (legacy) {
+            const arr = JSON.parse(legacy);
+            if (Array.isArray(arr)) {
+              state.weeklySetlists[0].items = arr.map(id => ({ songId: id, transpose: 0 }));
+            }
+          }
+        }
+
+        const savedWeekId = localStorage.getItem('church_songbook_active_week');
+        if (savedWeekId && state.weeklySetlists.some(w => w.id === savedWeekId)) {
+          state.activeWeekId = savedWeekId;
+        } else {
+          state.activeWeekId = state.weeklySetlists[0].id;
+        }
+
+        const savedDark = localStorage.getItem('church_songbook_dark');
+        state.darkMode = savedDark === null ? true : savedDark === 'true';
+      } catch (e) {
+        state.songs = JSON.parse(JSON.stringify(DEFAULT_SONGS));
+      }
+      if (!state.songs.length) {
+        state.songs = JSON.parse(JSON.stringify(DEFAULT_SONGS));
+      }
+      if (!state.songs.some(s => s.id === state.activeSongId)) {
+        state.activeSongId = state.songs[0].id;
+      }
+    }
+
+    function savePersistedState() {
+      try {
+        localStorage.setItem('church_songbook_songs', JSON.stringify(state.songs));
+        localStorage.setItem('church_songbook_favs', JSON.stringify(state.favorites));
+        localStorage.setItem('church_songbook_weeks', JSON.stringify(state.weeklySetlists));
+        localStorage.setItem('church_songbook_active_week', state.activeWeekId);
+        localStorage.setItem('church_songbook_dark', String(state.darkMode));
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    // --- Smart Paste Parser (Chord-Above-Lyric & Bracket) ---
+    function isChordLine(line) {
+      const trimmed = line.trim();
+      if (!trimmed) return false;
+      const tokens = trimmed.split(/\s+/);
+      if (!tokens.length) return false;
+      let chordCount = 0;
+      for (const t of tokens) {
+        if (CHORD_TOKEN_RE.test(t)) chordCount++;
+        else return false;
+      }
+      return chordCount > 0;
+    }
+
+    function isSectionHeaderLine(line) {
+      const t = line.trim();
+      return /^(verse|chorus|pre-?chorus|bridge|tag|intro|outro|ending|ข้อ|ท่อน|รับ|ฮุค|เชื่อม)\b/i.test(t) && t.length <= 32 && !t.includes('[');
+    }
+
+    function mergeChordAndLyricLines(chordLine, lyricLine) {
+      // Find each chord with its start column
+      const chords = [];
+      const re = /\S+/g;
+      let m;
+      while ((m = re.exec(chordLine)) !== null) {
+        chords.push({ pos: m.index, chord: m[0] });
+      }
+      if (!chords.length) return lyricLine;
+
+      let result = '';
+      let lastPos = 0;
+      for (const item of chords) {
+        const insertAt = Math.min(item.pos, lyricLine.length);
+        if (insertAt > lastPos) {
+          result += lyricLine.slice(lastPos, insertAt);
+          lastPos = insertAt;
+        }
+        result += `[${item.chord}]`;
+      }
+      if (lastPos < lyricLine.length) {
+        result += lyricLine.slice(lastPos);
+      }
+      return result;
+    }
+
+    function parsePastedSongText(rawText) {
+      const rawLines = rawText.replace(/\r\n/g, '\n').split('\n');
+      const sections = [];
+      let currentSection = { label: 'ท่อน 1', lines: [] };
+
+      let i = 0;
+      while (i < rawLines.length) {
+        const line = rawLines[i];
+        const trimmed = line.trim();
+
+        if (!trimmed) {
+          if (currentSection.lines.length > 0) {
+            sections.push(currentSection);
+            currentSection = { label: `ท่อน ${sections.length + 1}`, lines: [] };
+          }
+          i++;
+          continue;
+        }
+
+        if (isSectionHeaderLine(line)) {
+          if (currentSection.lines.length > 0) {
+            sections.push(currentSection);
+          }
+          currentSection = { label: trimmed.replace(/[:：]$/, ''), lines: [] };
+          i++;
+          continue;
+        }
+
+        if (isChordLine(line)) {
+          const nextLine = rawLines[i + 1];
+          if (nextLine !== undefined && nextLine.trim() && !isChordLine(nextLine) && !isSectionHeaderLine(nextLine)) {
+            currentSection.lines.push(mergeChordAndLyricLines(line, nextLine.trimEnd()));
+            i += 2;
+            continue;
+          } else {
+            // Standalone chord line (e.g. Intro)
+            const tokens = trimmed.split(/\s+/).map(c => `[${c}]`).join(' ');
+            currentSection.lines.push(tokens);
+            i++;
+            continue;
+          }
+        }
+
+        currentSection.lines.push(trimmed);
+        i++;
+      }
+
+      if (currentSection.lines.length > 0) {
+        sections.push(currentSection);
+      }
+      return sections.length ? sections : [{ label: 'ท่อน 1', lines: [''] }];
+    }
+
+    // --- Auto-Detect Key from Chords & Category from Lyrics ---
+    const KEY_CANDIDATES = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
+
+    function parseChordRootAndQuality(chordStr) {
+      const main = chordStr.split('/')[0].trim();
+      const m = main.match(/^([A-G][#b]?)(.*)$/);
+      if (!m) return null;
+      const rootIdx = NOTE_TO_INDEX[m[1]];
+      if (rootIdx === undefined) return null;
+      const suffix = m[2] || '';
+      const isMinor = /^m(?!aj)/i.test(suffix);
+      return { rootIdx, isMinor };
+    }
+
+    function detectSongKey(sections) {
+      const chords = [];
+      sections.forEach(sec => {
+        sec.lines.forEach(line => {
+          const re = /\[([^\]]+)\]/g;
+          let m;
+          while ((m = re.exec(line)) !== null) {
+            const parsed = parseChordRootAndQuality(m[1]);
+            if (parsed) chords.push(parsed);
+          }
+        });
+      });
+      if (!chords.length) return null;
+
+      let bestKey = 'C';
+      let bestScore = -Infinity;
+
+      KEY_CANDIDATES.forEach(keyName => {
+        const tonic = NOTE_TO_INDEX[keyName];
+        const diatonic = [
+          { offset: 0, minor: false, w: 3 },   // I
+          { offset: 2, minor: true,  w: 1.5 }, // ii
+          { offset: 4, minor: true,  w: 1.2 }, // iii
+          { offset: 5, minor: false, w: 2.5 }, // IV
+          { offset: 7, minor: false, w: 2.5 }, // V
+          { offset: 9, minor: true,  w: 2 }    // vi
+        ];
+
+        let score = 0;
+        chords.forEach((ch, idx) => {
+          const rel = ((ch.rootIdx - tonic) % 12 + 12) % 12;
+          const match = diatonic.find(d => d.offset === rel);
+          if (match) {
+            score += (match.minor === ch.isMinor) ? match.w : match.w * 0.3;
+          } else {
+            score -= 1;
+          }
+          if (idx === 0 && rel === 0 && !ch.isMinor) score += 3;
+          if (idx === chords.length - 1 && rel === 0 && !ch.isMinor) score += 4.5;
+        });
+
+        if (score > bestScore) {
+          bestScore = score;
+          bestKey = keyName;
+        }
+      });
+
+      return bestKey;
+    }
+
+    function detectSongCategory(title, rawText) {
+      const text = ((title || '') + ' ' + stripChords(rawText || '')).toLowerCase();
+      const rules = [
+        {
+          category: 'เทศกาลคริสต์มาส',
+          keywords: ['คริสต์มาส', 'ประสูติ', 'กุมาร', 'รางหญ้า', 'เบธเลเฮม', 'ดารา', 'ทูตสวรรค์', 'ราตรีสงัด', 'christmas', 'silent night', 'manger', 'noel', 'bethlehem']
+        },
+        {
+          category: 'พระคุณและความรอด',
+          keywords: ['พระคุณ', 'กางเขน', 'โลหิต', 'ไถ่', 'ความรอด', 'บาป', 'ตรึง', 'อภัย', 'amazing grace', 'cross', 'salvation', 'savior', 'blood', 'redeem', 'mercy']
+        },
+        {
+          category: 'สรรเสริญ',
+          keywords: ['สรรเสริญ', 'ยิ่งใหญ่', 'เกรียงไกร', 'โฮซันนา', 'ฮาเลลูยา', 'อาเลลูยา', 'ถวายเกียรติ', 'จอมราชา', 'ชูมือ', 'praise', 'hallelujah', 'hosanna', 'mighty', 'great', 'glory']
+        },
+        {
+          category: 'อธิษฐานและหนุนใจ',
+          keywords: ['อธิษฐาน', 'สหาย', 'กำลัง', 'พึ่งพิง', 'ศิลา', 'ผู้เลี้ยง', 'วางใจ', 'ปลอบโยน', 'สันติสุข', 'พายุ', 'รักฉัน', 'prayer', 'friend', 'strength', 'shepherd', 'trust', 'peace', 'hope']
+        },
+        {
+          category: 'นมัสการ',
+          keywords: ['นมัสการ', 'บูชา', 'กราบลง', 'พระพักตร์', 'ใกล้ชิด', 'วิญญาณ', 'บริสุทธิ์', 'ความรักมั่นคง', 'ถวายตัว', 'ขอบพระคุณ', 'worship', 'adore', 'holy', 'spirit', 'bow', 'presence', 'give thanks']
+        }
+      ];
+
+      let bestCat = 'นมัสการ';
+      let bestHits = 0;
+
+      rules.forEach(rule => {
+        let hits = 0;
+        rule.keywords.forEach(kw => {
+          if (text.includes(kw)) hits += 1;
+        });
+        if (hits > bestHits) {
+          bestHits = hits;
+          bestCat = rule.category;
+        }
+      });
+
+      return { category: bestCat, confidenceHits: bestHits };
+    }
+
+    // --- Chord Transposition ---
+    function transposeSingleNote(note, steps, preferFlats) {
+      const idx = NOTE_TO_INDEX[note];
+      if (idx === undefined) return note;
+      const newIdx = ((idx + steps) % 12 + 12) % 12;
+      return preferFlats ? CHROMATIC_FLAT[newIdx] : CHROMATIC_SHARP[newIdx];
+    }
+
+    function getTransposedKey(baseKey, steps) {
+      if (!baseKey) return 'C';
+      const idx = NOTE_TO_INDEX[baseKey];
+      if (idx === undefined) return baseKey;
+      const newIdx = ((idx + steps) % 12 + 12) % 12;
+      const flatKeys = [1, 3, 5, 8, 10];
+      return flatKeys.includes(newIdx) ? CHROMATIC_FLAT[newIdx] : CHROMATIC_SHARP[newIdx];
+    }
+
+    function transposeChord(chord, steps) {
+      if (steps === 0) return chord;
+      const trimmed = chord.trim();
+      if (trimmed === '/' || trimmed === '|' || trimmed === '(' || trimmed === ')' || trimmed === '()') return chord;
+      if (trimmed.startsWith('(') && trimmed.endsWith(')')) {
+        return '(' + transposeChord(trimmed.slice(1, -1), steps) + ')';
+      }
+      if (chord.includes(' / ')) {
+        return chord.split(' / ').map(c => transposeChord(c, steps)).join(' / ');
+      }
+      const targetKey = getTransposedKey(getActiveSong()?.key || 'C', steps);
+      const preferFlats = ['F', 'Bb', 'Eb', 'Ab', 'Db', 'Gb'].includes(targetKey);
+      return chord.split('/').map(part => {
+        const match = part.match(/^([A-G][#b]?)(.*)$/);
+        if (!match) return part;
+        return transposeSingleNote(match[1], steps, preferFlats) + match[2];
+      }).join('/');
+    }
+
+    // --- Helpers ---
+    function getActiveSong() {
+      return state.songs.find(s => s.id === state.activeSongId) || state.songs[0];
+    }
+
+    function getActiveWeek() {
+      return state.weeklySetlists.find(w => w.id === state.activeWeekId) || state.weeklySetlists[0];
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toastEl');
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+      }, 2200);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function parseLineSegments(line) {
+      const regex = /\[([^\]]+)\]/g;
+      const segments = [];
+      let lastIndex = 0;
+      let match;
+      let pendingChord = '';
+
+      while ((match = regex.exec(line)) !== null) {
+        const textBefore = line.slice(lastIndex, match.index);
+        if (textBefore.length > 0 || pendingChord) {
+          segments.push({ chord: pendingChord, text: textBefore });
+          pendingChord = '';
+        }
+        pendingChord = match[1];
+        lastIndex = regex.lastIndex;
+      }
+
+      const remainingText = line.slice(lastIndex);
+      if (remainingText.length > 0 || pendingChord) {
+        segments.push({ chord: pendingChord, text: remainingText });
+      }
+      return segments;
+    }
+
+    function stripChords(line) {
+      return line.replace(/\[([^\]]+)\]/g, '');
+    }
+
+    // --- Alphabetical Sorting (ก-ฮ, A-Z, 0-9) & Filtering ---
+    const thCollator = typeof Intl !== 'undefined' && Intl.Collator
+      ? new Intl.Collator('th', { numeric: true, sensitivity: 'base' })
+      : null;
+
+    function getTitleSortGroup(title) {
+      const ch = (title || '').trim().charAt(0);
+      if (!ch) return 3;
+      if (/[\u0E00-\u0E7F]/.test(ch)) return 0; // ก-ฮ (Thai)
+      if (/[A-Za-z]/.test(ch)) return 1;        // A-Z
+      if (/[0-9]/.test(ch)) return 2;           // 0-9
+      return 3;
+    }
+
+    function compareSongTitles(a, b) {
+      const titleA = (a.title || '').trim();
+      const titleB = (b.title || '').trim();
+      const groupA = getTitleSortGroup(titleA);
+      const groupB = getTitleSortGroup(titleB);
+      if (groupA !== groupB) return groupA - groupB;
+      return thCollator
+        ? thCollator.compare(titleA, titleB)
+        : titleA.localeCompare(titleB, 'th');
+    }
+
+    function getFilteredSongs() {
+      const q = state.searchQuery.trim().toLowerCase();
+      return state.songs.filter(song => {
+        if (state.activeCategory === 'รายการโปรด' && !state.favorites.includes(song.id)) {
+          return false;
+        }
+        if (state.activeCategory !== 'ทั้งหมด' && state.activeCategory !== 'รายการโปรด' && song.category !== state.activeCategory) {
+          return false;
+        }
+        if (q) {
+          const inMeta = (song.number + ' ' + song.title + ' ' + (song.engTitle || '')).toLowerCase().includes(q);
+          const inLyrics = song.sections.some(sec => sec.lines.some(l => stripChords(l).toLowerCase().includes(q)));
+          if (!inMeta && !inLyrics) return false;
+        }
+        return true;
+      }).sort(compareSongTitles);
+    }
+
+    // --- Rendering ---
+    function renderTheme() {
+      document.documentElement.classList.toggle('dark', state.darkMode);
+    }
+
+
+
+    function renderSongList() {
+      const listEl = document.getElementById('songListContainer');
+      const filtered = getFilteredSongs();
+      document.getElementById('songCountLabel').textContent = `${filtered.length} เพลง`;
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="p-8 text-center text-stone-400 dark:text-slate-500 text-sm">
+            ไม่พบเพลงที่ตรงกับเงื่อนไข
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(song => {
+        const isActive = song.id === state.activeSongId;
+        const isFav = state.favorites.includes(song.id);
+        return `
+          <button type="button" data-song-id="${escapeHtml(song.id)}" class="w-full text-left px-3.5 py-3 flex items-center justify-between gap-2 transition ${
+            isActive
+              ? 'bg-sanctuary-100/80 dark:bg-slate-800/90 border-l-4 border-sanctuary-600 dark:border-amber-400'
+              : 'hover:bg-stone-50 dark:hover:bg-slate-800/50 border-l-4 border-transparent'
+          }">
+            <span class="font-semibold text-sm truncate min-w-0">${escapeHtml(song.title)}</span>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-stone-100 dark:bg-slate-800 text-sanctuary-700 dark:text-amber-400">${escapeHtml(song.key)}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // --- Guitar, Bass & Piano Chord Chart Engine ---
+    const OPEN_GUITAR_VOICINGS = {
+      'C': [-1,3,2,0,1,0], 'C7': [-1,3,2,3,1,0], 'Cmaj7': [-1,3,2,0,0,0], 'Cadd9': [-1,3,2,0,3,0], 'Cm': [-1,3,5,5,4,3], 'Cm7': [-1,3,5,3,4,3],
+      'C#': [-1,4,6,6,6,4], 'C#m': [-1,4,6,6,5,4], 'C#m7': [-1,4,6,4,5,4],
+      'D': [-1,-1,0,2,3,2], 'D7': [-1,-1,0,2,1,2], 'Dmaj7': [-1,-1,0,2,2,2], 'Dsus4': [-1,-1,0,2,3,3], 'Dsus2': [-1,-1,0,2,3,0], 'Dm': [-1,-1,0,2,3,1], 'Dm7': [-1,-1,0,2,1,1], 'D/F#': [2,-1,0,2,3,2],
+      'Eb': [-1,6,8,8,8,6], 'Ebm': [-1,6,8,8,7,6],
+      'E': [0,2,2,1,0,0], 'E7': [0,2,0,1,0,0], 'Emaj7': [0,2,1,1,0,0], 'Em': [0,2,2,0,0,0], 'Em7': [0,2,2,0,3,0], 'E/G#': [4,2,2,1,0,0],
+      'F': [1,3,3,2,1,1], 'Fmaj7': [-1,-1,3,2,1,0], 'F7': [1,3,1,2,1,1], 'Fm': [1,3,3,1,1,1], 'Fm7': [1,3,1,1,1,1], 'F/A': [-1,0,3,2,1,1], 'F/Dm': [-1,-1,0,2,1,1],
+      'F#': [2,4,4,3,2,2], 'F#m': [2,4,4,2,2,2], 'F#m7': [2,4,2,2,2,2], 'F#7': [2,4,2,3,2,2],
+      'G': [3,2,0,0,0,3], 'G7': [3,2,0,0,0,1], 'Gmaj7': [3,2,0,0,0,2], 'Gsus4': [3,3,0,0,1,3], 'Gm': [3,5,5,3,3,3], 'Gm7': [3,5,3,3,3,3], 'G/B': [-1,2,0,0,0,3], 'G/D': [-1,-1,0,0,0,3],
+      'Ab': [4,6,6,5,4,4], 'Abm': [4,6,6,4,4,4],
+      'A': [-1,0,2,2,2,0], 'A7': [-1,0,2,0,2,0], 'Amaj7': [-1,0,2,1,2,0], 'Asus4': [-1,0,2,2,3,0], 'Asus': [-1,0,2,2,3,0], 'Asus2': [-1,0,2,2,0,0], 'Am': [-1,0,2,2,1,0], 'Am7': [-1,0,2,0,1,0], 'A/C#': [-1,4,2,2,2,0], 'A/D': [-1,-1,0,2,2,0],
+      'Bb': [-1,1,3,3,3,1], 'Bbm': [-1,1,3,3,2,1], 'Bb7': [-1,1,3,1,3,1], 'Bbmaj7': [-1,1,3,2,3,1],
+      'B': [-1,2,4,4,4,2], 'B7': [-1,2,1,2,0,2], 'Bm': [-1,2,4,4,3,2], 'Bm7': [-1,2,4,2,3,2]
+    };
+
+    function getGuitarFrets(chordStr) {
+      const clean = chordStr.replace(/[()]/g, '').trim();
+      if (OPEN_GUITAR_VOICINGS[clean]) return OPEN_GUITAR_VOICINGS[clean];
+      const base = clean.split('/')[0];
+      if (OPEN_GUITAR_VOICINGS[base]) return OPEN_GUITAR_VOICINGS[base];
+      const parsed = parseChordRootAndQuality(base);
+      if (!parsed) return null;
+      // Fallback E-shape barre from fret 0..11
+      const fret = (parsed.rootIdx - 4 + 12) % 12;
+      if (parsed.isMinor) return [fret, fret+2, fret+2, fret, fret, fret];
+      return [fret, fret+2, fret+2, fret+1, fret, fret];
+    }
+
+    function parseChordDetails(chordStr) {
+      const clean = chordStr.replace(/[()]/g, '').trim();
+      const parts = clean.split('/');
+      const main = parts[0].trim();
+      const slashBass = parts[1] ? parts[1].trim() : null;
+      const m = main.match(/^([A-G][#b]?)(.*)$/);
+      if (!m) return null;
+      const rootName = m[1];
+      const suffix = (m[2] || '').trim();
+      const rootIdx = NOTE_TO_INDEX[rootName];
+      if (rootIdx === undefined) return null;
+
+      let intervals = [0, 4, 7];
+      if (/^m7b5/i.test(suffix)) intervals = [0, 3, 6, 10];
+      else if (/^maj7|^M7/i.test(suffix)) intervals = [0, 4, 7, 11];
+      else if (/^m7|^min7/i.test(suffix)) intervals = [0, 3, 7, 10];
+      else if (/^m(?!aj)/i.test(suffix)) intervals = [0, 3, 7];
+      else if (/^7/.test(suffix)) intervals = [0, 4, 7, 10];
+      else if (/^sus4|^sus$/i.test(suffix)) intervals = [0, 5, 7];
+      else if (/^sus2/i.test(suffix)) intervals = [0, 2, 7];
+      else if (/^add9/i.test(suffix)) intervals = [0, 4, 7, 14];
+      else if (/^dim/i.test(suffix)) intervals = [0, 3, 6];
+      else if (/^aug/i.test(suffix)) intervals = [0, 4, 8];
+
+      const preferFlats = ['F', 'Bb', 'Eb', 'Ab', 'Db', 'Gb'].includes(rootName);
+      const noteNames = intervals.map(iv => transposeSingleNote('C', rootIdx + iv, preferFlats));
+
+      let bassIdx = rootIdx;
+      let bassName = rootName;
+      if (slashBass) {
+        const bm = slashBass.match(/^([A-G][#b]?)/);
+        if (bm && NOTE_TO_INDEX[bm[1]] !== undefined) {
+          bassIdx = NOTE_TO_INDEX[bm[1]];
+          bassName = bm[1];
+        }
+      }
+
+      return { clean, rootName, rootIdx, bassName, bassIdx, intervals, noteNames };
+    }
+
+    function renderGuitarSvg(chordStr) {
+      const frets = getGuitarFrets(chordStr);
+      if (!frets) return '<div class="text-xs text-slate-400 py-4 text-center">ไม่มีข้อมูลคอร์ด</div>';
+      const positive = frets.filter(f => f > 0);
+      const minFret = positive.length ? Math.min(...positive) : 1;
+      const maxFret = positive.length ? Math.max(...positive) : 1;
+      const startFret = maxFret > 4 ? minFret : 1;
+
+      const x0 = 16, y0 = 20, w = 68, h = 76;
+      const sx = w / 5;
+      const sy = h / 4;
+      let svg = `<svg viewBox="0 0 100 112" class="w-24 h-28 mx-auto">`;
+
+      // Nut or fret indicator
+      if (startFret === 1) {
+        svg += `<line x1="${x0}" y1="${y0}" x2="${x0+w}" y2="${y0}" stroke="currentColor" stroke-width="3" class="text-slate-300" />`;
+      } else {
+        svg += `<text x="4" y="${y0 + sy*0.7}" font-size="9" font-weight="700" fill="#fbbf24">${startFret}fr</text>`;
+      }
+
+      // Frets & Strings
+      for (let f = 0; f <= 4; f++) {
+        const y = y0 + f * sy;
+        svg += `<line x1="${x0}" y1="${y}" x2="${x0+w}" y2="${y}" stroke="currentColor" stroke-width="1" class="text-slate-600" />`;
+      }
+      for (let s = 0; s < 6; s++) {
+        const x = x0 + s * sx;
+        svg += `<line x1="${x}" y1="${y0}" x2="${x}" y2="${y0+h}" stroke="currentColor" stroke-width="1" class="text-slate-600" />`;
+      }
+
+      // Dots, O, X
+      frets.forEach((f, s) => {
+        const x = x0 + s * sx;
+        if (f === -1) {
+          svg += `<text x="${x}" y="${y0 - 6}" text-anchor="middle" font-size="9" font-weight="700" fill="#94a3b8">×</text>`;
+        } else if (f === 0) {
+          svg += `<circle cx="${x}" cy="${y0 - 9}" r="3" fill="none" stroke="#94a3b8" stroke-width="1.3" />`;
+        } else {
+          const rel = f - startFret;
+          if (rel >= 0 && rel < 4) {
+            const cy = y0 + (rel + 0.5) * sy;
+            svg += `<circle cx="${x}" cy="${cy}" r="5.2" fill="#f59e0b" />`;
+          }
+        }
+      });
+
+      // String labels
+      ['E','A','D','G','B','e'].forEach((lbl, s) => {
+        svg += `<text x="${x0 + s*sx}" y="${y0 + h + 12}" text-anchor="middle" font-size="7.5" fill="#64748b">${lbl}</text>`;
+      });
+
+      svg += `</svg>`;
+      return svg;
+    }
+
+    function renderBassSvg(chordStr) {
+      const info = parseChordDetails(chordStr);
+      if (!info) return '<div class="text-xs text-slate-400 py-4 text-center">ไม่มีข้อมูล</div>';
+      // 4 strings: E(4), A(9), D(2), G(7)
+      const openNotes = [4, 9, 2, 7];
+      const stringNames = ['E', 'A', 'D', 'G'];
+      const fifthIdx = (info.rootIdx + 7) % 12;
+
+      // Pick lowest comfortable fret (0..4) for bass note
+      let bestStr = 0, bestFret = 99;
+      openNotes.forEach((open, sIdx) => {
+        const f = (info.bassIdx - open + 12) % 12;
+        if (f <= 5 && f < bestFret) {
+          bestFret = f;
+          bestStr = sIdx;
+        }
+      });
+      if (bestFret === 99) {
+        bestStr = 0;
+        bestFret = (info.bassIdx - openNotes[0] + 12) % 12;
+      }
+
+      const startFret = bestFret > 4 ? bestFret - 1 : 1;
+      const x0 = 20, y0 = 20, w = 60, h = 76;
+      const sx = w / 3;
+      const sy = h / 4;
+
+      let svg = `<svg viewBox="0 0 100 112" class="w-24 h-28 mx-auto">`;
+      if (startFret === 1) {
+        svg += `<line x1="${x0}" y1="${y0}" x2="${x0+w}" y2="${y0}" stroke="currentColor" stroke-width="3" class="text-slate-300" />`;
+      } else {
+        svg += `<text x="4" y="${y0 + sy*0.7}" font-size="9" font-weight="700" fill="#fbbf24">${startFret}fr</text>`;
+      }
+
+      for (let f = 0; f <= 4; f++) {
+        svg += `<line x1="${x0}" y1="${y0 + f*sy}" x2="${x0+w}" y2="${y0 + f*sy}" stroke="currentColor" stroke-width="1" class="text-slate-600" />`;
+      }
+      for (let s = 0; s < 4; s++) {
+        const x = x0 + s * sx;
+        svg += `<line x1="${x}" y1="${y0}" x2="${x}" y2="${y0+h}" stroke="currentColor" stroke-width="${2.2 - s*0.35}" class="text-slate-500" />`;
+        svg += `<text x="${x}" y="${y0 + h + 12}" text-anchor="middle" font-size="8" fill="#64748b">${stringNames[s]}</text>`;
+      }
+
+      // Draw Bass Root note
+      const bx = x0 + bestStr * sx;
+      if (bestFret === 0) {
+        svg += `<circle cx="${bx}" cy="${y0 - 9}" r="3.8" fill="#f59e0b" />`;
+      } else {
+        const cy = y0 + (bestFret - startFret + 0.5) * sy;
+        svg += `<circle cx="${bx}" cy="${cy}" r="6" fill="#f59e0b" />`;
+        svg += `<text x="${bx}" y="${cy + 3}" text-anchor="middle" font-size="7.5" font-weight="700" fill="#0f172a">R</text>`;
+      }
+
+      // Draw 5th helper dot on next string if within view
+      if (bestStr < 3) {
+        const f5 = (fifthIdx - openNotes[bestStr + 1] + 12) % 12;
+        const rel5 = f5 - startFret;
+        if (f5 === 0) {
+          svg += `<circle cx="${x0 + (bestStr+1)*sx}" cy="${y0 - 9}" r="3.2" fill="#38bdf8" />`;
+        } else if (rel5 >= 0 && rel5 < 4) {
+          const cy5 = y0 + (rel5 + 0.5) * sy;
+          svg += `<circle cx="${x0 + (bestStr+1)*sx}" cy="${cy5}" r="5" fill="#38bdf8" />`;
+          svg += `<text x="${x0 + (bestStr+1)*sx}" y="${cy5 + 2.8}" text-anchor="middle" font-size="7" font-weight="700" fill="#0f172a">5</text>`;
+        }
+      }
+
+      svg += `</svg>`;
+      return svg + `<div class="text-[11px] text-center text-slate-400 mt-0.5">เบส: <span class="text-amber-400 font-bold">${escapeHtml(info.bassName)}</span></div>`;
+    }
+
+    function renderPianoSvg(chordStr) {
+      const info = parseChordDetails(chordStr);
+      if (!info) return '<div class="text-xs text-slate-400 py-4 text-center">ไม่มีข้อมูล</div>';
+
+      const activeNotes = new Set(info.intervals.map(iv => (info.rootIdx + iv) % 12));
+      const whiteOffsets = [0, 2, 4, 5, 7, 9, 11];
+      const blackMap = [
+        { whiteIdx: 0, note: 1 },
+        { whiteIdx: 1, note: 3 },
+        { whiteIdx: 3, note: 6 },
+        { whiteIdx: 4, note: 8 },
+        { whiteIdx: 5, note: 10 }
+      ];
+
+      // Highlight keys in 2 octaves starting from root
+      const pressed = new Set(info.intervals.map(iv => info.rootIdx + iv));
+      const ww = 12, wh = 54;
+      let svg = `<svg viewBox="0 0 ${14 * ww} ${wh + 2}" class="w-full max-w-[175px] h-16 mx-auto">`;
+
+      // White keys (2 octaves = 14 keys)
+      for (let oct = 0; oct < 2; oct++) {
+        whiteOffsets.forEach((nOff, wIdx) => {
+          const midi = oct * 12 + nOff;
+          const x = (oct * 7 + wIdx) * ww;
+          const isRoot = (midi === info.rootIdx);
+          const isPressed = pressed.has(midi);
+          const fill = isRoot ? '#f59e0b' : (isPressed ? '#38bdf8' : '#f8fafc');
+          svg += `<rect x="${x}" y="1" width="${ww - 1}" height="${wh}" rx="1.5" fill="${fill}" stroke="#334155" stroke-width="0.8" />`;
+        });
+      }
+
+      // Black keys
+      for (let oct = 0; oct < 2; oct++) {
+        blackMap.forEach(bk => {
+          const midi = oct * 12 + bk.note;
+          const x = (oct * 7 + bk.whiteIdx) * ww + ww * 0.65;
+          const isRoot = (midi === info.rootIdx);
+          const isPressed = pressed.has(midi);
+          const fill = isRoot ? '#f59e0b' : (isPressed ? '#38bdf8' : '#0f172a');
+          svg += `<rect x="${x}" y="1" width="${ww * 0.68}" height="${wh * 0.62}" rx="1.2" fill="${fill}" stroke="#334155" stroke-width="0.6" />`;
+        });
+      }
+
+      svg += `</svg>`;
+      return svg + `<div class="text-[11px] text-center font-mono text-amber-300 mt-1.5">${escapeHtml(info.noteNames.join(' - '))}</div>`;
+    }
+
+    function renderSongReader() {
+      const song = getActiveSong();
+      if (!song) return;
+
+      const currentKey = getTransposedKey(song.key, state.transposeSteps);
+      const diffText = state.transposeSteps === 0 ? '' : ` (${state.transposeSteps > 0 ? '+' : ''}${state.transposeSteps})`;
+      document.getElementById('currentKeyBadge').textContent = `คีย์ ${currentKey}${diffText}`;
+      document.getElementById('transposeResetBtn').classList.toggle('hidden', state.transposeSteps === 0);
+
+      const toggleChordsBtn = document.getElementById('toggleChordsBtn');
+      const toggleChordsLabel = document.getElementById('toggleChordsLabel');
+      if (state.showChords) {
+        toggleChordsBtn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-sanctuary-600 bg-sanctuary-600 text-white dark:border-amber-500 dark:bg-amber-500 dark:text-slate-950 transition';
+        toggleChordsLabel.textContent = 'ซ่อนคอร์ด';
+      } else {
+        toggleChordsBtn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-stone-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-stone-700 dark:text-slate-200 transition';
+        toggleChordsLabel.textContent = 'แสดงคอร์ด';
+      }
+      document.getElementById('transposeControls').classList.toggle('opacity-40', !state.showChords);
+
+
+
+      const fontCfg = FONT_CLASSES[state.fontSizeIndex];
+      const sectionsHtml = song.sections.map(sec => {
+        const linesHtml = sec.lines.map(line => {
+          if (!state.showChords) {
+            return `<div class="${fontCfg.lyric} leading-relaxed text-stone-800 dark:text-slate-100 mb-1.5">${escapeHtml(stripChords(line))}</div>`;
+          }
+          const segments = parseLineSegments(line);
+          const segHtml = segments.map(seg => {
+            const tChord = seg.chord ? transposeChord(seg.chord, state.transposeSteps) : '';
+            const isPlayableChord = tChord && !['|', '()', '(', ')', '/'].includes(tChord.trim());
+            const chordAttrs = isPlayableChord
+              ? `role="button" tabindex="0" data-song-chord="${escapeHtml(tChord)}" title="แตะเพื่อดูคอร์ดกีตาร์และเปียโน"`
+              : '';
+            const chordInteractiveCls = isPlayableChord
+              ? 'cursor-pointer hover:underline hover:bg-amber-500/15 rounded px-0.5 -mx-0.5 transition'
+              : '';
+            return `<span class="chord-segment"><span ${chordAttrs} class="chord-badge ${fontCfg.chord} text-sanctuary-600 dark:text-amber-400 ${chordInteractiveCls}">${escapeHtml(tChord || ' ')}</span><span class="lyric-text ${fontCfg.lyric} text-stone-800 dark:text-slate-100">${escapeHtml(seg.text || ' ')}</span></span>`;
+          }).join('');
+          return `<div class="chord-line">${segHtml}</div>`;
+        }).join('');
+
+        return `
+          <section class="pt-4 first:pt-0">
+            <h3 class="inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-sanctuary-100 text-sanctuary-800 dark:bg-slate-800 dark:text-amber-300 mb-3">${escapeHtml(sec.label)}</h3>
+            <div class="space-y-1">${linesHtml}</div>
+          </section>
+        `;
+      }).join('');
+
+      document.getElementById('songReaderCard').innerHTML = `
+        <div class="border-b border-stone-200 dark:border-slate-800 pb-5 mb-6 flex items-start justify-between gap-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 text-xs mb-2">
+              <span class="px-2 py-0.5 rounded bg-stone-100 dark:bg-slate-800 text-stone-600 dark:text-amber-400 font-mono font-semibold">คีย์ต้นฉบับ: ${escapeHtml(song.key)}</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 dark:text-white tracking-tight">${escapeHtml(song.title)}</h2>
+          </div>
+          <button id="editActiveSongBtn" type="button" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-stone-200 dark:border-slate-700 text-xs text-stone-500 dark:text-slate-400 hover:bg-stone-100 dark:hover:bg-slate-800 transition" title="แก้ไขเนื้อเพลง/คอร์ด">
+            <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">แก้ไข</span>
+          </button>
+        </div>
+        <div class="space-y-6">${sectionsHtml}</div>
+        <div class="mt-8 pt-4 border-t border-stone-200 dark:border-slate-800 flex items-center justify-between gap-3">
+          <button id="readerPrevSongBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-stone-200 dark:border-slate-700 hover:bg-stone-100 dark:hover:bg-slate-800 text-xs font-semibold disabled:opacity-30 transition">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            <span>เพลงก่อนหน้า</span>
+          </button>
+          <span id="readerSongNavInfo" class="text-[11px] font-medium text-stone-400 dark:text-slate-500"></span>
+          <button id="readerNextSongBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-sanctuary-600 hover:bg-sanctuary-700 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-slate-950 text-xs font-bold disabled:opacity-30 transition">
+            <span>เพลงถัดไป</span>
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      `;
+
+      document.getElementById('editActiveSongBtn').addEventListener('click', () => openEditModal(song));
+      document.getElementById('readerPrevSongBtn').addEventListener('click', () => goToAdjacentSong(-1));
+      document.getElementById('readerNextSongBtn').addEventListener('click', () => goToAdjacentSong(1));
+      updateSongNavButtons();
+      updateSongNavButtons();
+      if (state.stageMode) updateStageBar();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderSetlist() {
+      const week = getActiveWeek();
+      const items = week ? week.items : [];
+      document.getElementById('setlistCountBadge').textContent = items.length;
+
+      // Render week selectors (drawer + toolbar)
+      const weekOptionsHtml = state.weeklySetlists.map(w =>
+        `<option class="bg-white dark:bg-slate-900 text-stone-900 dark:text-slate-100" value="${escapeHtml(w.id)}" ${w.id === state.activeWeekId ? 'selected' : ''}>${escapeHtml(w.name)} (${w.items.length})</option>`
+      ).join('');
+      const weekSelect = document.getElementById('weekSelect');
+      weekSelect.innerHTML = weekOptionsHtml;
+      const toolbarWeekSelect = document.getElementById('toolbarWeekSelect');
+      if (toolbarWeekSelect) toolbarWeekSelect.innerHTML = weekOptionsHtml;
+
+      document.getElementById('deleteWeekBtn').disabled = state.weeklySetlists.length <= 1;
+
+      const container = document.getElementById('setlistItemsContainer');
+
+      if (items.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12 px-4 text-stone-400 dark:text-slate-500 text-sm">
+            <p class="font-medium">ยังไม่มีเพลงในลิสต์สัปดาห์นี้</p>
+            <p class="text-xs mt-1">กดปุ่ม "+ เพิ่ม/วางเพลง" ด้านล่างเพื่อเลือกเพลงเข้าลิสต์</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = items.map((entry, idx) => {
+        const song = state.songs.find(s => s.id === entry.songId);
+        if (!song) return '';
+        const playKey = getTransposedKey(song.key, entry.transpose || 0);
+        return `
+          <div class="p-2.5 rounded-xl border border-stone-200 dark:border-slate-800 bg-stone-50/70 dark:bg-slate-800/50 flex items-center justify-between gap-2">
+            <button type="button" data-jump-idx="${idx}" class="min-w-0 flex-1 text-left">
+              <div class="flex items-center gap-1.5">
+                <span class="w-5 h-5 rounded-full bg-sanctuary-600 text-white dark:bg-amber-500 dark:text-slate-950 text-[11px] font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
+                <span class="font-semibold text-sm truncate">${escapeHtml(song.title)}</span>
+              </div>
+              <div class="text-[11px] text-stone-500 dark:text-slate-400 pl-6">คีย์เล่นจริง <span class="font-mono font-bold text-amber-500">${escapeHtml(playKey)}</span></div>
+            </button>
+            <div class="flex items-center gap-0.5 shrink-0">
+              <button type="button" data-move-up="${idx}" class="p-1.5 rounded hover:bg-stone-200 dark:hover:bg-slate-700 disabled:opacity-30" ${idx === 0 ? 'disabled' : ''} aria-label="เลื่อนขึ้น">
+                <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
+              </button>
+              <button type="button" data-move-down="${idx}" class="p-1.5 rounded hover:bg-stone-200 dark:hover:bg-slate-700 disabled:opacity-30" ${idx === items.length - 1 ? 'disabled' : ''} aria-label="เลื่อนลง">
+                <i data-lucide="arrow-down" class="w-3.5 h-3.5"></i>
+              </button>
+              <button type="button" data-remove-setlist="${idx}" class="p-1.5 rounded hover:bg-rose-100 dark:hover:bg-rose-900/40 text-stone-500" aria-label="ลบออกจากลิสต์">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      if (state.stageMode) updateStageBar();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // --- Song Prev/Next Navigation (Setlist or Catalog) ---
+    function getSongNavigationState() {
+      const week = getActiveWeek();
+      const items = week ? week.items : [];
+      if (items.length > 0) {
+        let curIdx = state.activeSetlistIdx;
+        if (curIdx < 0 || curIdx >= items.length || items[curIdx]?.songId !== state.activeSongId) {
+          curIdx = items.findIndex(item => item.songId === state.activeSongId);
+        }
+        if (curIdx !== -1) {
+          return { mode: 'setlist', list: items, idx: curIdx, label: `${week.name} · ${curIdx + 1}/${items.length}` };
+        }
+      }
+      const catalog = getFilteredSongs();
+      const catIdx = catalog.findIndex(s => s.id === state.activeSongId);
+      return { mode: 'catalog', list: catalog, idx: catIdx, label: catIdx !== -1 ? `${catIdx + 1}/${catalog.length}` : '' };
+    }
+
+    function updateSongNavButtons() {
+      const nav = getSongNavigationState();
+      const canPrev = nav.idx > 0;
+      const canNext = nav.idx >= 0 && nav.idx < nav.list.length - 1;
+
+      const tbPrev = document.getElementById('toolbarPrevSongBtn');
+      const tbNext = document.getElementById('toolbarNextSongBtn');
+      const rdPrev = document.getElementById('readerPrevSongBtn');
+      const rdNext = document.getElementById('readerNextSongBtn');
+      const rdInfo = document.getElementById('readerSongNavInfo');
+
+      if (tbPrev) tbPrev.disabled = !canPrev;
+      if (tbNext) tbNext.disabled = !canNext;
+      if (rdPrev) rdPrev.disabled = !canPrev;
+      if (rdNext) rdNext.disabled = !canNext;
+      if (rdInfo) rdInfo.textContent = nav.label;
+    }
+
+    function goToAdjacentSong(delta) {
+      const nav = getSongNavigationState();
+      const targetIdx = nav.idx + delta;
+      if (nav.idx < 0 || targetIdx < 0 || targetIdx >= nav.list.length) return;
+      if (nav.mode === 'setlist') {
+        const entry = nav.list[targetIdx];
+        state.activeSetlistIdx = targetIdx;
+        state.activeSongId = entry.songId;
+        state.transposeSteps = entry.transpose || 0;
+      } else {
+        const song = nav.list[targetIdx];
+        state.activeSetlistIdx = -1;
+        state.activeSongId = song.id;
+        state.transposeSteps = 0;
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderSongList();
+      renderSongReader();
+    }
+
+    // --- Stage / Music Stand Mode & Auto-Scroll ---
+    function updateStageBar() {
+      const bar = document.getElementById('stageFloatingBar');
+      if (!state.stageMode) {
+        bar.classList.add('hidden');
+        bar.classList.remove('flex');
+        return;
+      }
+      bar.classList.remove('hidden');
+      bar.classList.add('flex');
+
+      const week = getActiveWeek();
+      const items = week ? week.items : [];
+      let curIdx = state.activeSetlistIdx;
+      if (curIdx < 0 || curIdx >= items.length || items[curIdx]?.songId !== state.activeSongId) {
+        curIdx = items.findIndex(item => item.songId === state.activeSongId);
+      }
+      const posEl = document.getElementById('stageSetlistPos');
+      const prevBtn = document.getElementById('stagePrevSongBtn');
+      const nextBtn = document.getElementById('stageNextSongBtn');
+
+      if (items.length === 0 || curIdx === -1) {
+        posEl.textContent = 'โหมดแท่นโน้ต';
+        prevBtn.disabled = true;
+        nextBtn.disabled = true;
+      } else {
+        posEl.textContent = `ลิสต์ ${curIdx + 1}/${items.length}`;
+        prevBtn.disabled = curIdx <= 0;
+        nextBtn.disabled = curIdx >= items.length - 1;
+      }
+    }
+
+    function toggleStageMode(forceVal) {
+      state.stageMode = typeof forceVal === 'boolean' ? forceVal : !state.stageMode;
+      document.body.classList.toggle('stage-mode', state.stageMode);
+      const label = document.getElementById('stageModeLabel');
+      if (label) label.textContent = state.stageMode ? 'ออกแท่นโน้ต' : 'แท่นโน้ต';
+      updateStageBar();
+    }
+
+    // --- Presentation Mode ---
+    function openPresentation(songIds) {
+      const slides = [];
+      songIds.forEach(id => {
+        const song = state.songs.find(s => s.id === id);
+        if (!song) return;
+        song.sections.forEach(sec => {
+          slides.push({
+            songTitle: `#${song.number} ${song.title}`,
+            sectionLabel: sec.label,
+            lines: sec.lines.map(l => stripChords(l))
+          });
+        });
+      });
+      if (!slides.length) return;
+      state.presentation = { open: true, slides, slideIndex: 0 };
+      document.getElementById('presentationOverlay').classList.remove('hidden');
+      document.getElementById('presentationOverlay').classList.add('flex');
+      renderPresentationSlide();
+    }
+
+    function closePresentation() {
+      state.presentation.open = false;
+      document.getElementById('presentationOverlay').classList.add('hidden');
+      document.getElementById('presentationOverlay').classList.remove('flex');
+    }
+
+    function renderPresentationSlide() {
+      const { slides, slideIndex } = state.presentation;
+      const slide = slides[slideIndex];
+      if (!slide) return;
+
+      document.getElementById('presSongTitle').textContent = slide.songTitle;
+      document.getElementById('presSectionLabel').textContent = slide.sectionLabel;
+      document.getElementById('presSlideCounter').textContent = `${slideIndex + 1} / ${slides.length}`;
+
+      document.getElementById('presSlideBody').innerHTML = `
+        <div class="max-w-4xl mx-auto space-y-3 sm:space-y-5">
+          ${slide.lines.map(line => `<p class="text-2xl sm:text-4xl md:text-5xl font-bold leading-snug tracking-tight text-white">${escapeHtml(line)}</p>`).join('')}
+        </div>
+      `;
+
+      document.getElementById('presPrevBtn').disabled = slideIndex === 0;
+      document.getElementById('presNextBtn').disabled = slideIndex === slides.length - 1;
+
+      const dotsEl = document.getElementById('presDots');
+      dotsEl.innerHTML = slides.map((_, i) => `
+        <button type="button" data-slide-dot="${i}" class="w-2.5 h-2.5 rounded-full transition ${i === slideIndex ? 'bg-amber-400 scale-125' : 'bg-slate-700 hover:bg-slate-500'}" aria-label="สไลด์ ${i + 1}"></button>
+      `).join('');
+    }
+
+    // --- Sidebar & Modal Controls ---
+    function openMobileSidebar() {
+      document.getElementById('songSidebar').classList.remove('-translate-x-full');
+      document.getElementById('sidebarBackdrop').classList.remove('hidden');
+    }
+    function closeMobileSidebar() {
+      document.getElementById('songSidebar').classList.add('-translate-x-full');
+      document.getElementById('sidebarBackdrop').classList.add('hidden');
+    }
+    function openSetlistDrawer() {
+      document.getElementById('setlistDrawer').classList.remove('translate-x-full');
+      document.getElementById('setlistOverlay').classList.remove('hidden');
+    }
+    function closeSetlistDrawer() {
+      document.getElementById('setlistDrawer').classList.add('translate-x-full');
+      document.getElementById('setlistOverlay').classList.add('hidden');
+    }
+    let manualKeyOverride = false;
+    let manualCatOverride = false;
+    let editorMode = 'text'; // 'text' | 'visual'
+    let visualSections = [];
+    let selectedBrushChord = null;
+    let customPaletteChords = [];
+    let activePaletteRoot = 'KEY'; // 'KEY' | 'ALL' | 'C'..'B'
+    let dragPayload = null;
+
+    function splitThaiClusters(str) {
+      if (!str) return [];
+      const clusters = [];
+      const combiningRe = /^[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]$/;
+      for (const ch of str) {
+        if (combiningRe.test(ch) && clusters.length > 0) {
+          clusters[clusters.length - 1] += ch;
+        } else {
+          clusters.push(ch);
+        }
+      }
+      return clusters;
+    }
+
+    function parseLineToClustersAndChords(line) {
+      const clean = stripChords(line);
+      const clusters = splitThaiClusters(clean);
+      const chordAtCluster = {};
+
+      // Walk line with [Chord] tags to map each chord to its cluster index
+      let clusterIdx = 0;
+      let i = 0;
+      const combiningRe = /^[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]$/;
+      while (i < line.length) {
+        if (line[i] === '[') {
+          const end = line.indexOf(']', i);
+          if (end !== -1) {
+            const chord = line.slice(i + 1, end);
+            chordAtCluster[clusterIdx] = chord;
+            i = end + 1;
+            continue;
+          }
+        }
+        // Advance clusterIdx only on non-combining chars
+        if (!combiningRe.test(line[i])) {
+          clusterIdx++;
+        }
+        i++;
+      }
+      return { clusters, chordAtCluster };
+    }
+
+    function serializeClustersAndChords(clusters, chordAtCluster) {
+      let out = '';
+      for (let idx = 0; idx < clusters.length; idx++) {
+        if (chordAtCluster[idx]) out += `[${chordAtCluster[idx]}]`;
+        out += clusters[idx];
+      }
+      if (chordAtCluster[clusters.length]) {
+        out += `[${chordAtCluster[clusters.length]}]`;
+      }
+      return out;
+    }
+
+    function syncVisualToTextarea() {
+      const text = visualSections.map(sec => {
+        const linesText = sec.lines.map(item => serializeClustersAndChords(item.clusters, item.chordAtCluster)).join('\n');
+        return `${sec.label}\n${linesText}`;
+      }).join('\n\n');
+      document.getElementById('newSongLyrics').value = text;
+      runAutoAnalysis(false);
+    }
+
+    function getPaletteChordsForKey(keyName) {
+      const tonic = NOTE_TO_INDEX[keyName] ?? 7;
+      const preferFlats = ['F', 'Bb', 'Eb', 'Ab', 'Db', 'Gb'].includes(keyName);
+      const n = (offset, suffix = '') => transposeSingleNote('C', tonic + offset, preferFlats) + suffix;
+      const base = [
+        n(0), n(2, 'm'), n(4, 'm'), n(5), n(7), n(9, 'm'),
+        n(7, '7'), n(0, '7'), n(5, 'maj7'), `${n(0)}/${n(4)}`
+      ];
+      return [...new Set([...base, ...customPaletteChords])];
+    }
+
+    function getChordsForRoot(rootName) {
+      const idx = NOTE_TO_INDEX[rootName] ?? 0;
+      const preferFlats = ['F', 'Bb', 'Eb', 'Ab', 'Db', 'Gb'].includes(rootName);
+      const third = transposeSingleNote('C', idx + 4, preferFlats);
+      const fifth = transposeSingleNote('C', idx + 7, preferFlats);
+      return [
+        rootName, `${rootName}m`, `${rootName}7`, `${rootName}maj7`, `${rootName}m7`,
+        `${rootName}sus4`, `${rootName}sus2`, `${rootName}add9`, `${rootName}dim`, `${rootName}aug`,
+        `${rootName}/${third}`, `${rootName}/${fifth}`
+      ];
+    }
+
+    function renderChordPalette() {
+      const keyName = document.getElementById('newSongKey').value || 'G';
+      const rootBar = document.getElementById('paletteRootBar');
+      const rootOptions = [
+        { id: 'KEY', label: `คีย์ ${keyName}` },
+        { id: 'ALL', label: 'ทั้งหมด' },
+        ...KEY_CANDIDATES.map(k => ({ id: k, label: k }))
+      ];
+      rootBar.innerHTML = rootOptions.map(opt => {
+        const active = activePaletteRoot === opt.id;
+        return `<button type="button" data-palette-root="${escapeHtml(opt.id)}" class="shrink-0 px-2 py-0.5 rounded-md text-[11px] font-bold transition ${
+          active
+            ? 'bg-amber-500 text-slate-950'
+            : 'bg-white dark:bg-slate-900 text-stone-600 dark:text-slate-300 border border-stone-200 dark:border-slate-700 hover:border-amber-400'
+        }">${escapeHtml(opt.label)}</button>`;
+      }).join('');
+
+      let chords = [];
+      if (activePaletteRoot === 'KEY') {
+        chords = getPaletteChordsForKey(keyName);
+      } else if (activePaletteRoot === 'ALL') {
+        KEY_CANDIDATES.forEach(r => {
+          chords.push(r, `${r}m`, `${r}7`);
+        });
+        chords = [...new Set([...chords, ...customPaletteChords])];
+      } else {
+        chords = [...new Set([...getChordsForRoot(activePaletteRoot), ...customPaletteChords])];
+      }
+
+      const container = document.getElementById('chordPaletteContainer');
+      container.innerHTML = chords.map(ch => {
+        const isSelected = selectedBrushChord === ch;
+        const isCustom = customPaletteChords.includes(ch);
+        return `<span class="inline-flex items-center rounded-lg overflow-hidden border ${
+          isSelected
+            ? 'bg-amber-500 text-slate-950 border-amber-300 ring-2 ring-amber-300'
+            : 'bg-white dark:bg-slate-900 text-sanctuary-700 dark:text-amber-400 border-stone-300 dark:border-slate-700 hover:border-amber-400'
+        }">
+          <button type="button" draggable="true" data-palette-chord="${escapeHtml(ch)}" class="px-2.5 py-1 font-mono text-xs font-bold cursor-grab active:cursor-grabbing transition select-none">${escapeHtml(ch)}</button>
+          ${isCustom ? `<button type="button" data-remove-custom="${escapeHtml(ch)}" class="pr-1.5 pl-0.5 py-1 text-[11px] font-bold text-rose-400 hover:text-rose-300" title="ลบคอร์ดนี้">×</button>` : ''}
+        </span>`;
+      }).join('');
+    }
+
+    function renderVisualChordEditor() {
+      renderChordPalette();
+      const container = document.getElementById('visualChordLinesContainer');
+      if (!visualSections.length) {
+        container.innerHTML = '<div class="text-xs text-stone-400 text-center py-6">พิมพ์หรือวางเนื้อเพลงในแท็บ "พิมพ์ / วางข้อความ" ก่อน แล้วสลับมาลากวางคอร์ดได้เลย</div>';
+        return;
+      }
+
+      container.innerHTML = visualSections.map((sec, sIdx) => {
+        const linesHtml = sec.lines.map((lineObj, lIdx) => {
+          const slotsCount = lineObj.clusters.length + 1;
+          let slotsHtml = '';
+          for (let cIdx = 0; cIdx < slotsCount; cIdx++) {
+            const ch = lineObj.chordAtCluster[cIdx] || '';
+            const charText = cIdx < lineObj.clusters.length ? lineObj.clusters[cIdx] : ' ';
+            slotsHtml += `
+              <span class="inline-flex flex-col items-start select-none">
+                <span data-drop-slot="1" data-sec="${sIdx}" data-line="${lIdx}" data-pos="${cIdx}" class="min-w-[0.7rem] min-h-[1.4rem] px-0.5 flex items-center justify-start rounded transition ${ch ? '' : 'hover:bg-amber-500/20'}">
+                  ${ch ? `<span draggable="true" data-placed-chord="1" data-sec="${sIdx}" data-line="${lIdx}" data-pos="${cIdx}" data-chord="${escapeHtml(ch)}" title="ลากเพื่อย้าย หรือกด × เพื่อลบ" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/40 font-mono text-[11px] font-bold cursor-grab active:cursor-grabbing leading-none"><span>${escapeHtml(ch)}</span><button type="button" data-remove-placed="1" data-sec="${sIdx}" data-line="${lIdx}" data-pos="${cIdx}" class="text-rose-400 hover:text-rose-200 font-bold leading-none ml-0.5" title="ลบคอร์ดนี้">×</button></span>` : ''}
+                </span>
+                <span class="text-sm sm:text-base text-stone-800 dark:text-slate-100 whitespace-pre leading-snug">${escapeHtml(charText)}</span>
+              </span>
+            `;
+          }
+          return `<div class="flex flex-wrap items-end leading-none pb-1">${slotsHtml}</div>`;
+        }).join('');
+
+        return `
+          <div class="space-y-2">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-amber-400">${escapeHtml(sec.label)}</div>
+            <div class="space-y-2">${linesHtml}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setEditorMode(mode) {
+      editorMode = mode;
+      const textBtn = document.getElementById('tabTextEditorBtn');
+      const visBtn = document.getElementById('tabVisualEditorBtn');
+      const textPane = document.getElementById('textEditorPane');
+      const visPane = document.getElementById('visualChordEditorPane');
+      const textTools = document.getElementById('textEditorTools');
+
+      if (mode === 'visual') {
+        const raw = document.getElementById('newSongLyrics').value.trim();
+        const parsed = raw ? parsePastedSongText(raw) : [];
+        visualSections = parsed.map(sec => ({
+          label: sec.label,
+          lines: sec.lines.map(l => parseLineToClustersAndChords(l))
+        }));
+        textPane.classList.add('hidden');
+        textTools.classList.add('hidden');
+        visPane.classList.remove('hidden');
+        visBtn.className = 'px-3 py-1.5 rounded-md bg-white dark:bg-slate-900 shadow-sm text-stone-900 dark:text-amber-400 transition flex items-center gap-1';
+        textBtn.className = 'px-3 py-1.5 rounded-md text-stone-500 dark:text-slate-400 hover:text-stone-800 dark:hover:text-slate-200 transition';
+        renderVisualChordEditor();
+      } else {
+        visPane.classList.add('hidden');
+        textPane.classList.remove('hidden');
+        textTools.classList.remove('hidden');
+        textBtn.className = 'px-3 py-1.5 rounded-md bg-white dark:bg-slate-900 shadow-sm text-stone-900 dark:text-amber-400 transition';
+        visBtn.className = 'px-3 py-1.5 rounded-md text-stone-500 dark:text-slate-400 hover:text-stone-800 dark:hover:text-slate-200 transition flex items-center gap-1';
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function runAutoAnalysis(force) {
+      const rawLyrics = document.getElementById('newSongLyrics').value.trim();
+      const title = document.getElementById('newSongTitle').value.trim();
+      const banner = document.getElementById('autoAnalysisBanner');
+      const textEl = document.getElementById('autoAnalysisText');
+
+      if (!rawLyrics && !title) {
+        banner.classList.add('hidden');
+        return;
+      }
+
+      const parsed = rawLyrics ? parsePastedSongText(rawLyrics) : [];
+      const detectedKey = parsed.length ? detectSongKey(parsed) : null;
+      const catResult = detectSongCategory(title, rawLyrics);
+
+      if (detectedKey && (force || !manualKeyOverride)) {
+        document.getElementById('newSongKey').value = detectedKey;
+      }
+
+      const parts = [];
+      if (detectedKey) parts.push(`จับคีย์เดิม: ${detectedKey}`);
+      if (catResult.confidenceHits > 0) parts.push(`จัดหมวดหมู่: ${catResult.category}`);
+      if (parts.length) {
+        textEl.textContent = 'วิเคราะห์อัตโนมัติ → ' + parts.join(' · ');
+        banner.classList.remove('hidden');
+        if (window.lucide) lucide.createIcons();
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    function openAddModal() {
+      manualKeyOverride = false;
+      manualCatOverride = false;
+      document.getElementById('editingSongId').value = '';
+      document.getElementById('songModalTitle').textContent = 'เพิ่มเพลงใหม่ (วิเคราะห์คีย์และหมวดหมู่อัตโนมัติ)';
+      document.getElementById('addSongForm').reset();
+      document.getElementById('autoAnalysisBanner').classList.add('hidden');
+      document.getElementById('pastePreviewBox').classList.add('hidden');
+      document.getElementById('deleteSongInModalBtn').classList.add('hidden');
+      document.getElementById('deleteSongConfirmRow').classList.add('hidden');
+      setEditorMode('text');
+      document.getElementById('addSongModal').classList.remove('hidden');
+      document.getElementById('addSongModal').classList.add('flex');
+    }
+    function openEditModal(song) {
+      manualKeyOverride = true;
+      manualCatOverride = true;
+      document.getElementById('editingSongId').value = song.id;
+      document.getElementById('songModalTitle').textContent = `แก้ไขเพลง: ${song.title}`;
+      document.getElementById('newSongTitle').value = song.title;
+      document.getElementById('newSongKey').value = song.key;
+      document.getElementById('newSongLyrics').value = song.sections.map(s => `${s.label}\n${s.lines.join('\n')}`).join('\n\n');
+      document.getElementById('autoAnalysisBanner').classList.add('hidden');
+      document.getElementById('pastePreviewBox').classList.add('hidden');
+      document.getElementById('deleteSongInModalBtn').classList.remove('hidden');
+      document.getElementById('deleteSongConfirmRow').classList.add('hidden');
+      setEditorMode('visual');
+      document.getElementById('addSongModal').classList.remove('hidden');
+      document.getElementById('addSongModal').classList.add('flex');
+    }
+    function closeAddModal() {
+      document.getElementById('addSongModal').classList.add('hidden');
+      document.getElementById('addSongModal').classList.remove('flex');
+    }
+
+    // --- Event Listeners ---
+    function bindEvents() {
+      document.getElementById('mobileMenuBtn').addEventListener('click', openMobileSidebar);
+      document.getElementById('closeSidebarBtn').addEventListener('click', closeMobileSidebar);
+      document.getElementById('sidebarBackdrop').addEventListener('click', closeMobileSidebar);
+
+      document.getElementById('setlistDrawerBtn').addEventListener('click', openSetlistDrawer);
+      document.getElementById('closeSetlistBtn').addEventListener('click', closeSetlistDrawer);
+      document.getElementById('setlistOverlay').addEventListener('click', closeSetlistDrawer);
+
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        state.darkMode = !state.darkMode;
+        savePersistedState();
+        renderTheme();
+      });
+
+      const searchInput = document.getElementById('searchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+      searchInput.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
+        renderSongList();
+      });
+      clearSearchBtn.addEventListener('click', () => {
+        state.searchQuery = '';
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        renderSongList();
+      });
+
+
+
+      document.getElementById('songListContainer').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-song-id]');
+        if (!btn) return;
+        state.activeSongId = btn.getAttribute('data-song-id');
+        state.activeSetlistIdx = -1;
+        state.transposeSteps = 0;
+        renderSongList();
+        renderSongReader();
+        closeMobileSidebar();
+      });
+
+      document.getElementById('toggleChordsBtn').addEventListener('click', () => {
+        state.showChords = !state.showChords;
+        renderSongReader();
+      });
+
+      function showChordPopup(rawChord) {
+        const cleanRaw = rawChord.replace(/[()]/g, '').trim();
+        const firstChord = cleanRaw.includes(' / ') ? cleanRaw.split(' / ')[0].trim() : cleanRaw;
+        const info = parseChordDetails(firstChord);
+        if (!info) return;
+
+        document.getElementById('chordPopupTitle').textContent = firstChord;
+        document.getElementById('chordPopupNotes').textContent = `โน้ต: ${info.noteNames.join(' · ')} (เบส: ${info.bassName})`;
+        document.getElementById('chordPopupBody').innerHTML = `
+          <div class="p-2 rounded-xl bg-stone-50 dark:bg-slate-950 border border-stone-200 dark:border-slate-800 flex flex-col items-center">
+            <span class="text-[11px] font-semibold text-stone-500 dark:text-slate-400 mb-1">กีตาร์</span>
+            ${renderGuitarSvg(firstChord)}
+          </div>
+          <div class="p-2 rounded-xl bg-stone-50 dark:bg-slate-950 border border-stone-200 dark:border-slate-800 flex flex-col items-center">
+            <span class="text-[11px] font-semibold text-stone-500 dark:text-slate-400 mb-1">เปียโน</span>
+            ${renderPianoSvg(firstChord)}
+          </div>
+        `;
+        document.getElementById('chordPopupCard').classList.remove('hidden');
+        if (window.lucide) lucide.createIcons();
+      }
+
+      document.getElementById('songReaderCard').addEventListener('click', (e) => {
+        const badge = e.target.closest('[data-song-chord]');
+        if (!badge) return;
+        showChordPopup(badge.getAttribute('data-song-chord'));
+      });
+
+      document.getElementById('closeChordPopupBtn').addEventListener('click', () => {
+        document.getElementById('chordPopupCard').classList.add('hidden');
+      });
+
+
+
+      document.getElementById('transposeUpBtn').addEventListener('click', () => {
+        if (!state.showChords) state.showChords = true;
+        if (state.transposeSteps < 6) state.transposeSteps += 1;
+        renderSongReader();
+      });
+
+      document.getElementById('transposeDownBtn').addEventListener('click', () => {
+        if (!state.showChords) state.showChords = true;
+        if (state.transposeSteps > -6) state.transposeSteps -= 1;
+        renderSongReader();
+      });
+
+      document.getElementById('transposeResetBtn').addEventListener('click', () => {
+        state.transposeSteps = 0;
+        renderSongReader();
+      });
+
+      document.getElementById('fontUpBtn').addEventListener('click', () => {
+        if (state.fontSizeIndex < FONT_CLASSES.length - 1) {
+          state.fontSizeIndex += 1;
+          renderSongReader();
+        }
+      });
+
+      document.getElementById('fontDownBtn').addEventListener('click', () => {
+        if (state.fontSizeIndex > 0) {
+          state.fontSizeIndex -= 1;
+          renderSongReader();
+        }
+      });
+
+      document.getElementById('stageModeBtn').addEventListener('click', () => toggleStageMode());
+      document.getElementById('exitStageBtn').addEventListener('click', () => toggleStageMode(false));
+
+      document.getElementById('toolbarPrevSongBtn').addEventListener('click', () => goToAdjacentSong(-1));
+      document.getElementById('toolbarNextSongBtn').addEventListener('click', () => goToAdjacentSong(1));
+      document.getElementById('stagePrevSongBtn').addEventListener('click', () => goToAdjacentSong(-1));
+      document.getElementById('stageNextSongBtn').addEventListener('click', () => goToAdjacentSong(1));
+
+      document.addEventListener('keydown', (e) => {
+        if (state.presentation.open) return;
+        const tag = (e.target && e.target.tagName || '').toLowerCase();
+        if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+        if (e.key === 'ArrowLeft') {
+          goToAdjacentSong(-1);
+        } else if (e.key === 'ArrowRight') {
+          goToAdjacentSong(1);
+        }
+      });
+
+
+
+      document.getElementById('toolbarWeekSelect').addEventListener('change', (e) => {
+        state.activeWeekId = e.target.value;
+        state.activeSetlistIdx = 0;
+        savePersistedState();
+        renderSetlist();
+        const week = getActiveWeek();
+        if (week) {
+          if (week.items && week.items.length > 0) {
+            selectSong(week.items[0].songId, week.items[0].transpose || 0);
+          }
+          showToast(`เลือกลิสต์ "${week.name}"`);
+        }
+      });
+
+      // Weekly Setlist Controls
+      document.getElementById('weekSelect').addEventListener('change', (e) => {
+        state.activeWeekId = e.target.value;
+        savePersistedState();
+        renderSetlist();
+      });
+
+      document.getElementById('newWeekBtn').addEventListener('click', () => {
+        document.getElementById('newWeekInputRow').classList.remove('hidden');
+        document.getElementById('newWeekNameInput').focus();
+      });
+
+      document.getElementById('cancelNewWeekBtn').addEventListener('click', () => {
+        document.getElementById('newWeekInputRow').classList.add('hidden');
+        document.getElementById('newWeekNameInput').value = '';
+      });
+
+      document.getElementById('confirmNewWeekBtn').addEventListener('click', () => {
+        const name = document.getElementById('newWeekNameInput').value.trim();
+        if (!name) return;
+        const newWeek = { id: 'week-' + Date.now(), name, items: [] };
+        state.weeklySetlists.push(newWeek);
+        state.activeWeekId = newWeek.id;
+        document.getElementById('newWeekNameInput').value = '';
+        document.getElementById('newWeekInputRow').classList.add('hidden');
+        savePersistedState();
+        renderSetlist();
+        showToast(`สร้างลิสต์ "${name}" แล้ว`);
+      });
+
+      document.getElementById('deleteWeekBtn').addEventListener('click', () => {
+        if (state.weeklySetlists.length <= 1) return;
+        state.weeklySetlists = state.weeklySetlists.filter(w => w.id !== state.activeWeekId);
+        state.activeWeekId = state.weeklySetlists[0].id;
+        savePersistedState();
+        renderSetlist();
+        showToast('ลบลิสต์สัปดาห์นี้แล้ว');
+      });
+
+      document.getElementById('setlistItemsContainer').addEventListener('click', (e) => {
+        const week = getActiveWeek();
+        if (!week) return;
+        const jumpBtn = e.target.closest('[data-jump-idx]');
+        if (jumpBtn) {
+          const jIdx = Number(jumpBtn.getAttribute('data-jump-idx'));
+          const entry = week.items[jIdx];
+          if (entry) {
+            state.activeSetlistIdx = jIdx;
+            state.activeSongId = entry.songId;
+            state.transposeSteps = entry.transpose || 0;
+            renderSongList();
+            renderSongReader();
+            closeSetlistDrawer();
+          }
+          return;
+        }
+        const upBtn = e.target.closest('[data-move-up]');
+        if (upBtn) {
+          const i = Number(upBtn.getAttribute('data-move-up'));
+          if (i > 0) {
+            [week.items[i - 1], week.items[i]] = [week.items[i], week.items[i - 1]];
+            savePersistedState();
+            renderSetlist();
+          }
+          return;
+        }
+        const downBtn = e.target.closest('[data-move-down]');
+        if (downBtn) {
+          const i = Number(downBtn.getAttribute('data-move-down'));
+          if (i < week.items.length - 1) {
+            [week.items[i + 1], week.items[i]] = [week.items[i], week.items[i + 1]];
+            savePersistedState();
+            renderSetlist();
+          }
+          return;
+        }
+        const remBtn = e.target.closest('[data-remove-setlist]');
+        if (remBtn) {
+          const i = Number(remBtn.getAttribute('data-remove-setlist'));
+          week.items.splice(i, 1);
+          savePersistedState();
+          renderSetlist();
+        }
+      });
+
+      document.getElementById('clearSetlistBtn').addEventListener('click', () => {
+        const week = getActiveWeek();
+        if (!week) return;
+        week.items = [];
+        savePersistedState();
+        renderSetlist();
+        showToast('ล้างเพลงในสัปดาห์นี้แล้ว');
+      });
+
+
+      const PICKER_KEYS = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
+
+      function renderPickSetlistSongList() {
+        const week = getActiveWeek();
+        const q = (document.getElementById('pickSetlistSearchInput').value || '').trim().toLowerCase();
+        const listEl = document.getElementById('pickSetlistSongList');
+        const filtered = state.songs.filter(song => {
+          if (!q) return true;
+          const haystack = [song.title, ...(song.sections || []).flatMap(s => s.lines || [])].join(' ').toLowerCase();
+          return haystack.includes(q);
+        }).sort(compareSongTitles);
+
+        if (filtered.length === 0) {
+          listEl.innerHTML = '<div class="text-center py-8 text-xs text-stone-400 dark:text-slate-500">ไม่พบเพลงที่ค้นหา</div>';
+          return;
+        }
+
+        listEl.innerHTML = filtered.map(song => {
+          const countInWeek = week ? week.items.filter(i => i.songId === song.id).length : 0;
+          const keyOptions = PICKER_KEYS.map(k =>
+            `<option value="${k}" ${k === song.key ? 'selected' : ''}>คีย์ ${k}</option>`
+          ).join('');
+          return `
+            <div class="p-2.5 rounded-xl border border-stone-200 dark:border-slate-800 bg-stone-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+              <div class="min-w-0 flex-1">
+                <div class="font-semibold text-sm truncate">${escapeHtml(song.title)}</div>
+                <div class="text-[11px] text-stone-500 dark:text-slate-400 flex items-center gap-2 mt-0.5">
+                  <span>ต้นฉบับ <span class="font-mono font-bold text-amber-500">${escapeHtml(song.key)}</span></span>
+                  ${countInWeek > 0 ? `<span class="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-600 dark:text-amber-400 font-semibold">ในลิสต์ ×${countInWeek}</span>` : ''}
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <select data-pick-key-for="${escapeHtml(song.id)}" class="px-2 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-700 text-xs font-mono font-semibold outline-none">
+                  ${keyOptions}
+                </select>
+                <button type="button" data-pick-add-song="${escapeHtml(song.id)}" class="px-3 py-1.5 rounded-lg bg-sanctuary-600 hover:bg-sanctuary-700 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-slate-950 text-xs font-bold flex items-center gap-1 transition">
+                  <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                  <span>เพิ่ม</span>
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function openPickSetlistSongModal() {
+        const week = getActiveWeek();
+        document.getElementById('pickSetlistWeekSubtitle').textContent = week ? `สัปดาห์: ${week.name}` : '';
+        document.getElementById('pickSetlistSearchInput').value = '';
+        renderPickSetlistSongList();
+        const modal = document.getElementById('pickSetlistSongModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        setTimeout(() => document.getElementById('pickSetlistSearchInput').focus(), 60);
+      }
+
+      function closePickSetlistSongModal() {
+        const modal = document.getElementById('pickSetlistSongModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      document.getElementById('pickSongsForSetlistBtn').addEventListener('click', openPickSetlistSongModal);
+      document.getElementById('closePickSetlistModalBtn').addEventListener('click', closePickSetlistSongModal);
+      document.getElementById('pickSetlistSongModal').addEventListener('click', (e) => {
+        if (e.target.id === 'pickSetlistSongModal') closePickSetlistSongModal();
+      });
+      document.getElementById('pickSetlistSearchInput').addEventListener('input', renderPickSetlistSongList);
+      document.getElementById('pickModalNewSongBtn').addEventListener('click', () => {
+        closePickSetlistSongModal();
+        openAddModal();
+      });
+      document.getElementById('pickSetlistSongList').addEventListener('click', (e) => {
+        const addBtn = e.target.closest('[data-pick-add-song]');
+        if (!addBtn) return;
+        const songId = addBtn.getAttribute('data-pick-add-song');
+        const song = state.songs.find(s => s.id === songId);
+        const week = getActiveWeek();
+        if (!song || !week) return;
+        const selectEl = document.querySelector(`[data-pick-key-for="${CSS.escape(songId)}"]`);
+        const chosenKey = selectEl ? selectEl.value : song.key;
+        const origIdx = NOTE_TO_INDEX[song.key];
+        const targetIdx = NOTE_TO_INDEX[chosenKey];
+        let diff = 0;
+        if (origIdx !== undefined && targetIdx !== undefined) {
+          diff = ((targetIdx - origIdx) % 12 + 12) % 12;
+          if (diff > 6) diff -= 12;
+        }
+        week.items.push({ songId: song.id, transpose: diff });
+        savePersistedState();
+        renderSetlist();
+        renderPickSetlistSongList();
+        showToast(`เพิ่ม "${song.title}" (คีย์ ${chosenKey}) ลง ${week.name}`);
+      });
+
+      document.getElementById('closePresBtn').addEventListener('click', closePresentation);
+      document.getElementById('presPrevBtn').addEventListener('click', () => {
+        if (state.presentation.slideIndex > 0) {
+          state.presentation.slideIndex -= 1;
+          renderPresentationSlide();
+        }
+      });
+      document.getElementById('presNextBtn').addEventListener('click', () => {
+        if (state.presentation.slideIndex < state.presentation.slides.length - 1) {
+          state.presentation.slideIndex += 1;
+          renderPresentationSlide();
+        }
+      });
+      document.getElementById('presDots').addEventListener('click', (e) => {
+        const dot = e.target.closest('[data-slide-dot]');
+        if (!dot) return;
+        state.presentation.slideIndex = Number(dot.getAttribute('data-slide-dot'));
+        renderPresentationSlide();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && state.stageMode && !state.presentation.open) {
+          toggleStageMode(false);
+          return;
+        }
+        if (!state.presentation.open) return;
+        if (e.key === 'Escape') closePresentation();
+        if (e.key === 'ArrowRight' || e.key === ' ') {
+          e.preventDefault();
+          if (state.presentation.slideIndex < state.presentation.slides.length - 1) {
+            state.presentation.slideIndex += 1;
+            renderPresentationSlide();
+          }
+        }
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          if (state.presentation.slideIndex > 0) {
+            state.presentation.slideIndex -= 1;
+            renderPresentationSlide();
+          }
+        }
+      });
+
+      // Add / Edit Song Modal + Smart Paste Preview
+      document.getElementById('addSongBtn').addEventListener('click', openAddModal);
+      document.getElementById('closeAddModalBtn').addEventListener('click', closeAddModal);
+      document.getElementById('cancelAddModalBtn').addEventListener('click', closeAddModal);
+      document.getElementById('deleteSongInModalBtn').addEventListener('click', () => {
+        document.getElementById('deleteSongConfirmRow').classList.remove('hidden');
+      });
+      document.getElementById('cancelDeleteSongBtn').addEventListener('click', () => {
+        document.getElementById('deleteSongConfirmRow').classList.add('hidden');
+      });
+      document.getElementById('confirmDeleteSongBtn').addEventListener('click', () => {
+        const editingId = document.getElementById('editingSongId').value;
+        if (!editingId) return;
+        const targetSong = state.songs.find(s => s.id === editingId);
+        const deletedTitle = targetSong ? targetSong.title : '';
+        state.songs = state.songs.filter(s => s.id !== editingId);
+        state.favorites = state.favorites.filter(fid => fid !== editingId);
+        state.weeklySetlists.forEach(w => {
+          w.items = (w.items || []).filter(item => item.songId !== editingId);
+        });
+        if (state.activeSongId === editingId) {
+          const nextCandidates = getFilteredSongs();
+          state.activeSongId = nextCandidates[0]?.id || state.songs[0]?.id || '';
+          state.activeSetlistIdx = -1;
+          state.transposeSteps = 0;
+        }
+        savePersistedState();
+        renderSongList();
+        renderSongReader();
+        renderSetlist();
+        closeAddModal();
+        showToast(deletedTitle ? `ลบเพลง "${deletedTitle}" แล้ว` : 'ลบเพลงแล้ว');
+      });
+
+      document.getElementById('tabTextEditorBtn').addEventListener('click', () => setEditorMode('text'));
+      document.getElementById('tabVisualEditorBtn').addEventListener('click', () => setEditorMode('visual'));
+
+      document.getElementById('newSongKey').addEventListener('change', () => {
+        manualKeyOverride = true;
+        if (editorMode === 'visual') renderChordPalette();
+      });
+
+      document.getElementById('addCustomChordBtn').addEventListener('click', () => {
+        const inp = document.getElementById('customChordInput');
+        const val = inp.value.trim();
+        if (!val) return;
+        if (!customPaletteChords.includes(val)) customPaletteChords.push(val);
+        selectedBrushChord = val;
+        inp.value = '';
+        renderChordPalette();
+      });
+
+      document.getElementById('paletteRootBar').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-palette-root]');
+        if (!btn) return;
+        activePaletteRoot = btn.getAttribute('data-palette-root');
+        renderChordPalette();
+      });
+
+      let eraserMode = false;
+      function updateEraserBtn() {
+        const btn = document.getElementById('eraserModeBtn');
+        btn.className = eraserMode
+          ? 'px-2 py-0.5 rounded-md border border-rose-400 bg-rose-500/20 text-rose-300 text-[11px] font-bold transition'
+          : 'px-2 py-0.5 rounded-md border border-stone-300 dark:border-slate-600 text-[11px] font-semibold hover:bg-rose-500/20 hover:text-rose-300 hover:border-rose-400 transition';
+        btn.textContent = eraserMode ? 'กำลังเปิดยางลบ (แตะคอร์ดเพื่อลบ)' : 'โหมดยางลบ';
+      }
+
+      document.getElementById('eraserModeBtn').addEventListener('click', () => {
+        eraserMode = !eraserMode;
+        if (eraserMode) selectedBrushChord = null;
+        updateEraserBtn();
+        renderChordPalette();
+      });
+
+      document.querySelectorAll('[data-symbol-chip]').forEach(chip => {
+        chip.addEventListener('click', () => {
+          const sym = chip.getAttribute('data-symbol-chip');
+          eraserMode = false;
+          updateEraserBtn();
+          selectedBrushChord = selectedBrushChord === sym ? null : sym;
+          renderChordPalette();
+          showToast(`เลือก "${sym}" แล้ว — แตะหรือวางบนคอร์ดเพื่อแบ่งจังหวะ`);
+        });
+        chip.addEventListener('dragstart', (e) => {
+          const sym = chip.getAttribute('data-symbol-chip');
+          dragPayload = { type: 'palette', chord: sym };
+          e.dataTransfer.effectAllowed = 'copy';
+          e.dataTransfer.setData('text/plain', sym);
+        });
+      });
+
+      const paletteEl = document.getElementById('chordPaletteContainer');
+      paletteEl.addEventListener('click', (e) => {
+        const remCustom = e.target.closest('[data-remove-custom]');
+        if (remCustom) {
+          const ch = remCustom.getAttribute('data-remove-custom');
+          customPaletteChords = customPaletteChords.filter(c => c !== ch);
+          if (selectedBrushChord === ch) selectedBrushChord = null;
+          renderChordPalette();
+          return;
+        }
+        const btn = e.target.closest('[data-palette-chord]');
+        if (!btn) return;
+        const ch = btn.getAttribute('data-palette-chord');
+        eraserMode = false;
+        updateEraserBtn();
+        selectedBrushChord = selectedBrushChord === ch ? null : ch;
+        renderChordPalette();
+      });
+      paletteEl.addEventListener('dragstart', (e) => {
+        const btn = e.target.closest('[data-palette-chord]');
+        if (!btn) return;
+        const ch = btn.getAttribute('data-palette-chord');
+        dragPayload = { type: 'palette', chord: ch };
+        e.dataTransfer.effectAllowed = 'copy';
+        e.dataTransfer.setData('text/plain', ch);
+      });
+
+      const visLinesEl = document.getElementById('visualChordLinesContainer');
+      visLinesEl.addEventListener('dragstart', (e) => {
+        const pill = e.target.closest('[data-placed-chord]');
+        if (!pill) return;
+        dragPayload = {
+          type: 'move',
+          chord: pill.getAttribute('data-chord'),
+          sec: Number(pill.getAttribute('data-sec')),
+          line: Number(pill.getAttribute('data-line')),
+          pos: Number(pill.getAttribute('data-pos'))
+        };
+        e.dataTransfer.effectAllowed = 'move';
+        e.dataTransfer.setData('text/plain', dragPayload.chord);
+      });
+      visLinesEl.addEventListener('dragover', (e) => {
+        const slot = e.target.closest('[data-drop-slot]');
+        if (!slot) return;
+        e.preventDefault();
+        slot.classList.add('bg-amber-500/30', 'ring-1', 'ring-amber-400');
+      });
+      visLinesEl.addEventListener('dragleave', (e) => {
+        const slot = e.target.closest('[data-drop-slot]');
+        if (!slot) return;
+        slot.classList.remove('bg-amber-500/30', 'ring-1', 'ring-amber-400');
+      });
+      function applyChordToSlot(sec, line, pos, incomingChord) {
+        const map = visualSections[sec].lines[line].chordAtCluster;
+        const existing = map[pos] || '';
+        if (incomingChord === '()') {
+          map[pos] = existing ? `(${existing.trim()})` : '( )';
+        } else if (incomingChord === '(' && existing && !existing.startsWith('(')) {
+          map[pos] = '(' + existing;
+        } else if (incomingChord === ')' && existing && !existing.endsWith(')')) {
+          map[pos] = existing + ')';
+        } else if (incomingChord === '/' && existing && !existing.endsWith('/')) {
+          map[pos] = existing.trim() + ' / ';
+        } else if (existing && existing.trim().endsWith('/') && !['/', '|', '(', ')', '()'].includes(incomingChord)) {
+          map[pos] = existing.trim() + ' ' + incomingChord;
+        } else {
+          map[pos] = incomingChord;
+        }
+      }
+
+      visLinesEl.addEventListener('drop', (e) => {
+        const slot = e.target.closest('[data-drop-slot]');
+        if (!slot || !dragPayload) return;
+        e.preventDefault();
+        slot.classList.remove('bg-amber-500/30', 'ring-1', 'ring-amber-400');
+        const targetSec = Number(slot.getAttribute('data-sec'));
+        const targetLine = Number(slot.getAttribute('data-line'));
+        const targetPos = Number(slot.getAttribute('data-pos'));
+
+        if (dragPayload.type === 'move') {
+          delete visualSections[dragPayload.sec].lines[dragPayload.line].chordAtCluster[dragPayload.pos];
+        }
+        applyChordToSlot(targetSec, targetLine, targetPos, dragPayload.chord);
+        dragPayload = null;
+        syncVisualToTextarea();
+        renderVisualChordEditor();
+      });
+      visLinesEl.addEventListener('click', (e) => {
+        const remPlaced = e.target.closest('[data-remove-placed]');
+        if (remPlaced) {
+          const sec = Number(remPlaced.getAttribute('data-sec'));
+          const line = Number(remPlaced.getAttribute('data-line'));
+          const pos = Number(remPlaced.getAttribute('data-pos'));
+          delete visualSections[sec].lines[line].chordAtCluster[pos];
+          syncVisualToTextarea();
+          renderVisualChordEditor();
+          return;
+        }
+        const placed = e.target.closest('[data-placed-chord]');
+        if (placed && (eraserMode || !selectedBrushChord)) {
+          const sec = Number(placed.getAttribute('data-sec'));
+          const line = Number(placed.getAttribute('data-line'));
+          const pos = Number(placed.getAttribute('data-pos'));
+          delete visualSections[sec].lines[line].chordAtCluster[pos];
+          syncVisualToTextarea();
+          renderVisualChordEditor();
+          return;
+        }
+        const slot = e.target.closest('[data-drop-slot]');
+        if (slot && selectedBrushChord) {
+          const sec = Number(slot.getAttribute('data-sec'));
+          const line = Number(slot.getAttribute('data-line'));
+          const pos = Number(slot.getAttribute('data-pos'));
+          applyChordToSlot(sec, line, pos, selectedBrushChord);
+          syncVisualToTextarea();
+          renderVisualChordEditor();
+        }
+      });
+
+      document.getElementById('newSongTitle').addEventListener('input', () => runAutoAnalysis(false));
+
+      document.getElementById('newSongLyrics').addEventListener('input', () => runAutoAnalysis(false));
+      document.getElementById('reanalyzeSongBtn').addEventListener('click', () => {
+        manualKeyOverride = false;
+        manualCatOverride = false;
+        runAutoAnalysis(true);
+        showToast('วิเคราะห์คีย์และหมวดหมู่ใหม่แล้ว');
+      });
+
+      document.getElementById('insertSamplePasteBtn').addEventListener('click', () => {
+        document.getElementById('newSongTitle').value = 'ขอบพระคุณพระเจ้า';
+        document.getElementById('newSongLyrics').value =
+          'Verse 1\n' +
+          'F                C\n' +
+          'ขอบพระคุณด้วยใจกตัญญู\n' +
+          'Dm               Am\n' +
+          'ขอบพระคุณองค์ผู้บริสุทธิ์\n' +
+          'Bb               F        Eb   C\n' +
+          'ขอบพระคุณที่ทรงประทานพระเยซู\n\n' +
+          'Chorus\n' +
+          'Am        Dm          Gm\n' +
+          'และบัดนี้คนอ่อนแอจงกล่าวว่าข้าเข้มแข็ง\n' +
+          'C                   F\n' +
+          'คนยากจนจงกล่าวว่าข้ามั่งมี';
+        manualKeyOverride = false;
+        manualCatOverride = false;
+        runAutoAnalysis(true);
+      });
+
+      document.getElementById('previewPasteBtn').addEventListener('click', () => {
+        const raw = document.getElementById('newSongLyrics').value.trim();
+        const box = document.getElementById('pastePreviewBox');
+        if (!raw) {
+          box.classList.add('hidden');
+          return;
+        }
+        const parsed = parsePastedSongText(raw);
+        box.innerHTML = parsed.map(sec => `
+          <div class="mb-3 last:mb-0">
+            <div class="font-bold text-amber-500 mb-1">${escapeHtml(sec.label)}</div>
+            ${sec.lines.map(line => {
+              const segs = parseLineSegments(line);
+              return `<div class="chord-line">${segs.map(s => `<span class="chord-segment"><span class="chord-badge text-amber-400">${escapeHtml(s.chord || ' ')}</span><span class="lyric-text">${escapeHtml(s.text || ' ')}</span></span>`).join('')}</div>`;
+            }).join('')}
+          </div>
+        `).join('');
+        box.classList.remove('hidden');
+      });
+
+      document.getElementById('addSongForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const editingId = document.getElementById('editingSongId').value;
+        const title = document.getElementById('newSongTitle').value.trim();
+        const key = document.getElementById('newSongKey').value;
+        const rawLyrics = document.getElementById('newSongLyrics').value.trim();
+        const category = detectSongCategory(title, rawLyrics).category;
+
+        const sections = parsePastedSongText(rawLyrics);
+
+        if (editingId) {
+          const target = state.songs.find(s => s.id === editingId);
+          if (target) {
+            target.title = title;
+            target.key = key;
+            target.sections = sections;
+            state.activeSongId = target.id;
+            showToast(`อัปเดตเพลง "${title}" เรียบร้อยแล้ว`);
+          }
+        } else {
+          const newSong = {
+            id: 'song-' + Date.now(),
+            number: String(state.songs.length + 1).padStart(3, '0'),
+            title,
+            engTitle: '',
+            key,
+            category,
+            tempo: 'กลาง',
+            sections
+          };
+          state.songs.push(newSong);
+          state.activeSongId = newSong.id;
+          showToast(`เพิ่มเพลง "${title}" เรียบร้อยแล้ว`);
+        }
+
+        state.transposeSteps = 0;
+        savePersistedState();
+        document.getElementById('addSongForm').reset();
+        closeAddModal();
+        renderSongList();
+        renderSongReader();
+        renderSetlist();
+      });
+
+      // Export & Import JSON
+      document.getElementById('exportJsonBtn').addEventListener('click', () => {
+        const data = JSON.stringify({ songs: state.songs, weeklySetlists: state.weeklySetlists }, null, 2);
+        const blob = new Blob([data], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'church_songbook_backup.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('ส่งออกไฟล์หนังสือเพลงแล้ว');
+      });
+
+      document.getElementById('importJsonInput').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            if (Array.isArray(parsed.songs) && parsed.songs.length > 0) {
+              state.songs = parsed.songs;
+              if (Array.isArray(parsed.weeklySetlists) && parsed.weeklySetlists.length > 0) {
+                state.weeklySetlists = parsed.weeklySetlists;
+                state.activeWeekId = parsed.weeklySetlists[0].id;
+              } else if (Array.isArray(parsed.setlist)) {
+                state.weeklySetlists[0].items = parsed.setlist.map(id => ({ songId: id, transpose: 0 }));
+              }
+              state.activeSongId = state.songs[0].id;
+              savePersistedState();
+              renderSongList();
+              renderSongReader();
+              renderSetlist();
+              showToast('นำเข้าข้อมูลหนังสือเพลงสำเร็จ');
+            } else {
+              showToast('รูปแบบไฟล์ JSON ไม่ถูกต้อง');
+            }
+          } catch (err) {
+            showToast('ไม่สามารถอ่านไฟล์ JSON ได้');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+    }
+
+    // --- Init ---
+    loadPersistedState();
+    renderTheme();
+
+    renderSongList();
+    renderSongReader();
+    renderSetlist();
+    bindEvents();
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>
